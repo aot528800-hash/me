@@ -1326,6 +1326,15 @@ html.lb-locked .to-top{ display:none; }
     gap:var(--space-10);
   }
 }
+/* 768–1023：两列都放不下 h2 字号的四行文案（实测 819 宽时文字列仅约 340px，
+   「写公众号」「学生资助」被硬折成两截）。这一段收窄头像列、下调文案字号，
+   让固定 <br> 的每一行都能整行落下；1024 起恢复原设计。 */
+@media (min-width:768px) and (max-width:1023px){
+  .hero-body{ grid-template-columns:minmax(0,1fr) 240px; gap:var(--space-8); }
+  .hero-big{ font-size:var(--fs-lead); }
+  .hero-photo{ max-width:240px; margin-top:0; }
+  .hero-dots{ display:none; }
+}
 .hero-text{ min-width:0; }
 .hero-big{
   text-wrap:balance;
