@@ -753,7 +753,7 @@ img{ display:block; max-width:100%; }
   display:grid;
   grid-template-columns:84px minmax(0,1fr) auto;
   align-items:baseline;
-  gap:2px 14px;
+  gap:2px 16px;
   padding:15px 0;
   border-bottom:1px solid var(--color-border-subtle);
 }
@@ -1186,7 +1186,7 @@ body{ background:var(--page-bg); }
 .btn-row{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
 /* 手机端也保留联系入口：文字缩成「联系」、内边距收紧，
    320 宽下仍与品牌 + 三个导航项同处一行（实测无溢出）。 */
-.header-cta{ display:inline-flex; align-items:center; min-height:40px; padding:0 10px; font-size:var(--fs-micro); }
+.header-cta{ display:inline-flex; align-items:center; min-height:40px; padding:0 12px; font-size:var(--fs-micro); }
 @media (min-width:768px){ .header-cta{ min-height:44px; padding:0 16px; font-size:var(--fs-small); } }
 .header-nav-wrap{ display:flex; align-items:center; gap:28px; }
 
@@ -1414,7 +1414,7 @@ html.lb-locked .to-top{ display:none; }
 .section-kicker{
   font-size:var(--fs-micro); font-weight:600; letter-spacing:.08em;
   text-transform:uppercase; color:var(--brand-accent-text);
-  margin:0 0 10px;
+  margin:0 0 12px;
 }
 .h2{ color:var(--brand-ink); }
 .h1{ color:var(--brand-ink); }
@@ -1642,7 +1642,7 @@ html.lb-locked .to-top{ display:none; }
   #view-football > section > .container,
   #view-post > section > .container{
     width:auto;
-    margin-inline:14px;
+    margin-inline:16px;
     padding:24px 20px;
   }
 }
@@ -1670,7 +1670,7 @@ html.lb-locked .to-top{ display:none; }
 }
 .post-meta{
   margin-top:20px;
-  padding-top:14px;
+  padding-top:16px;
   border-top:1px solid var(--color-border-subtle);
   font-family:var(--font-mono);
   font-size:var(--fs-micro);
@@ -1757,8 +1757,8 @@ html.lb-locked .to-top{ display:none; }
 @media (max-width:640px){
   .art-figure{ overflow-x:auto; scrollbar-width:thin; }
   .art-figure svg,
-  .art-figure img{ min-width:520px; padding:14px; }
-  .art-figure figcaption{ padding-right:14px; }
+  .art-figure img{ min-width:520px; padding:16px; }
+  .art-figure figcaption{ padding-right:16px; }
 }
 
 .post-body table{
@@ -1770,7 +1770,7 @@ html.lb-locked .to-top{ display:none; }
 }
 .post-body th,
 .post-body td{
-  padding:10px 12px 10px 0;
+  padding:12px 12px 12px 0;
   border-bottom:1px solid var(--color-border-subtle);
   text-align:left;
   vertical-align:top;
@@ -1934,7 +1934,7 @@ a.blog-row:hover .blog-title{ color:var(--brand-accent-text); }
 }
 @media (min-width:768px){ #view-tips > section > .container{ padding-block:48px; } }
 @media (max-width:767px){
-  #view-tips > section > .container{ width:auto; margin-inline:14px; padding:24px 20px; }
+  #view-tips > section > .container{ width:auto; margin-inline:16px; padding:24px 20px; }
 }
 .tips-back{ display:inline-flex; align-items:center; min-height:44px; }
 .tips-lead{
@@ -2046,7 +2046,7 @@ a.blog-row:hover .blog-title{ color:var(--brand-accent-text); }
    只给码本身一块方章，不再把整段文字裹进白卡片。 */
 .contact-qr{
   display:block; margin:0;
-  width:128px; height:128px; padding:10px;
+  width:128px; height:128px; padding:12px;
   background:#fff; border:1px solid var(--card-border);
   border-radius:var(--radius-img);
 }
@@ -2115,7 +2115,7 @@ html.js .view.is-active{ display:block; }
 /* a11y-skip-links：键盘用户直达正文 */
 .skip-link{
   position:absolute; left:12px; top:-64px; z-index:1000;
-  padding:10px 16px; border-radius:var(--radius-card);
+  padding:12px 16px; border-radius:var(--radius-card);
   background:var(--brand-ink); color:#fff; font-size:var(--fs-small);
   text-decoration:none; transition:top .15s ease;
 }
@@ -2127,7 +2127,7 @@ html.js .view.is-active{ display:block; }
   .brand{ white-space:nowrap; font-size:13px; letter-spacing:0; }
   .site-nav{ gap:12px; }
   .site-nav a{ white-space:nowrap; font-size:13px; padding-inline:6px; margin-inline:-6px; }
-  .header-cta{ white-space:nowrap; font-size:13px; padding-inline:10px; }
+  .header-cta{ white-space:nowrap; font-size:13px; padding-inline:12px; }
 }
 @media (max-width:400px){
   .brand{ font-size:12px; }
