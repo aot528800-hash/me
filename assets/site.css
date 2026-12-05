@@ -270,7 +270,7 @@ img{ display:block; max-width:100%; }
 .brand{
   display:inline-flex;
   align-items:center;
-  gap:10px;
+  gap:12px;
   font-size:var(--fs-micro);
   color:var(--color-text-tertiary);
   letter-spacing:.02em;
@@ -417,7 +417,7 @@ img{ display:block; max-width:100%; }
    字号仍走 --fs-small，不破 J-29 的九档阶梯。 */
 .tl-aside{
   grid-column:1 / -1;
-  margin:10px 0 0;
+  margin:12px 0 0;
   max-width:62ch;
   font-size:var(--fs-small);
   line-height:1.85;
@@ -473,7 +473,7 @@ img{ display:block; max-width:100%; }
     transform-origin:center;
     transition:transform var(--dur-fast) var(--ease);  /* 全站动效 #4 */
   }
-  .tl-item:hover .tl-dot{ transform:scale(1.4); }
+  .tl-item:hover .tl-dot{ background:var(--brand-accent); box-shadow:0 0 0 4px color-mix(in srgb, var(--brand-accent) 18%, transparent); }
 }
 @media (min-width:1024px){
   .tl-item{ grid-template-columns:132px 24px minmax(0,1fr); }
@@ -659,7 +659,7 @@ img{ display:block; max-width:100%; }
 .site-footer .foot-creed::before{
   content:"——";
   display:block;
-  margin-bottom:10px;
+  margin-bottom:12px;
   color:var(--brand-accent-text);
   font-weight:600;
   letter-spacing:.1em;
@@ -832,8 +832,8 @@ img{ display:block; max-width:100%; }
 .race-group-note{
   /* 这段是解释「超级组」的正文，不是脚注：12px 撑 60 个字读着吃力，抬到 14px。
      4 行压在组头和第一条赛事之间会打断列表，所以加一道左竖线，让它退成注解块。 */
-  margin:14px 0 8px;
-  padding-left:14px;
+  margin:16px 0 8px;
+  padding-left:16px;
   border-left:2px solid var(--color-border-strong);
   max-width:56ch;
   font-size:var(--fs-small);
@@ -1003,7 +1003,7 @@ html.js .reveal.is-in{
     transition:none !important;
   }
   .photo-frame:hover img{ transform:none; }
-  .tl-item:hover .tl-dot{ transform:scale(1); }
+  
 }
 
 /* ==========================================================================
@@ -1030,7 +1030,7 @@ html.js .reveal.is-in{
 .blog-list{ margin-top:var(--space-5); }
 
 .blog-count{
-  margin-top:14px;
+  margin-top:16px;
   font-family:var(--font-mono);
   font-size:var(--fs-micro);
   color:var(--color-text-secondary);
@@ -1050,7 +1050,7 @@ html.js .reveal.is-in{
   align-items:baseline;
   gap:12px;
   margin-top:var(--space-8);
-  padding-bottom:10px;
+  padding-bottom:12px;
   font-family:var(--font-mono);
   font-size:var(--fs-micro);
   letter-spacing:.08em;
@@ -1096,7 +1096,7 @@ html.js .reveal.is-in{
   grid-area:meta;
   display:flex;
   align-items:baseline;
-  gap:10px;
+  gap:12px;
   font-family:var(--font-mono);
   font-size:var(--fs-micro);
   line-height:1.5;
@@ -2125,7 +2125,7 @@ html.js .view.is-active{ display:block; }
 /* 5. Layout & Responsive：≤480px 时头部禁止折行（360–393 常见机型） */
 @media (max-width:480px){
   .brand{ white-space:nowrap; font-size:13px; letter-spacing:0; }
-  .site-nav{ gap:10px; }
+  .site-nav{ gap:12px; }
   .site-nav a{ white-space:nowrap; font-size:13px; padding-inline:6px; margin-inline:-6px; }
   .header-cta{ white-space:nowrap; font-size:13px; padding-inline:10px; }
 }
