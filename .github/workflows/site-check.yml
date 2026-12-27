@@ -1,0 +1,19 @@
+name: 站点构建与链接检查
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 生成产物一致性
+        run: python3 tools/build_articles.py --check
+      - name: 静态链接与元信息
+        run: python3 tools/check_site.py
+      - name: JavaScript语法检查
+        run: node --check assets/site.js

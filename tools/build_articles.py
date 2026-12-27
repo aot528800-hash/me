@@ -4,7 +4,7 @@
 
 设计原则：
 1. assets/articles.html 中的 <template data-art="..."> 是唯一内容源，不在别处维护正文；
-   index.html 只作页面外壳，首屏不内联 25 篇文章，体积减半；
+   index.html 提供页面外壳与自动生成的轻量文章索引，无运行时整库请求；
 2. 生成页仍是完整站点副本，只改 head 元信息、默认路由与正文占位，
    这样 CSS / 灯箱 / 导航全部复用，不引入第二套样式；
 3. 生成页地址为 /me/blog/<slug>/，每页有独立 title、description、OG、canonical，
@@ -46,12 +46,16 @@ def iso_date(value: str) -> str:
 def load_posts(source: str):
     """解析所有文章模板，返回按出现顺序排列的字典列表。"""
     posts = []
+    seen = set()
     pattern = re.compile(r"<template\s+([^>]*)>(.*?)</template>", re.S)
     for attrs, body in pattern.findall(source):
         data = dict(re.findall(r'([\w-]+)="([^"]*)"', attrs))
         slug = data.get("data-art", "")
         if not slug or slug in FAKE_SLUGS:
             continue
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", slug) or slug in seen:
+            raise SystemExit(f"文章短名不合法或重复: {slug!r}")
+        seen.add(slug)
         posts.append(
             {
                 "slug": slug,
@@ -73,7 +77,48 @@ def first_image(body: str, fallback: str) -> str:
     return fallback
 
 
-def build_page(source: str, post: dict) -> str:
+def stamp_index(source: str, posts: list[dict]) -> str:
+    """构建可直接访问的博客索引。不运行 JS 也能发现文章。"""
+    years = sorted({p["date"][:4] for p in posts if p["date"]})
+    count = f"{len(posts)} 篇 · {years[0]} – {years[-1]}" if years else f"{len(posts)} 篇"
+    source = re.sub(r'(<p class="blog-count num" id="blog-count">).*?(</p>)',
+                    lambda m: m[1] + esc(count) + m[2], source, count=1, flags=re.S)
+    rows = []
+    previous = None
+    for post in posts:
+        year = post["date"][:4]
+        if year != previous:
+            rows.append(f'<div class="blog-year num">{esc(year)}</div>')
+            previous = year
+        slug = esc(post["slug"])
+        rows.append(f'<a class="blog-row" data-slug="{slug}" data-permalink="blog/{slug}/" href="blog/{slug}/">'
+                    f'<span class="blog-meta"><span class="num">{esc(post["date"][5:])}</span></span>'
+                    f'<h2 class="blog-title">{esc(post["title"])}</h2>'
+                    f'<span class="blog-desc">{esc(post["desc"])}</span></a>')
+    return re.sub(r'<!-- BLOG_INDEX_START -->.*?<!-- BLOG_INDEX_END -->',
+                  lambda _: '<!-- BLOG_INDEX_START -->\n' + '\n'.join(rows) + '\n<!-- BLOG_INDEX_END -->',
+                  source, count=1, flags=re.S)
+
+
+def add_heading_ids(body: str) -> tuple[str, str]:
+    """长文目录用独立锚点，不改变原文。已有 id 保留。"""
+    matches = list(re.finditer(r'<h2(?:\s[^>]*)?>.*?</h2>', body, re.S))
+    if len(matches) < 6:
+        return body, ""
+    entries = []
+    def heading(m):
+        text = m[0]
+        found = re.search(r'\bid="([^"]+)"', text.partition(">")[0])
+        ident = found[1] if found else f"chapter-{len(entries)+1}"
+        title = html.unescape(re.sub(r"<[^>]*>", "", text))
+        entries.append(f'<li><a href="#{esc(ident)}">{esc(title)}</a></li>')
+        return text if found else text.replace("<h2", f'<h2 id="{ident}"', 1)
+    body = re.sub(r'<h2(?:\s[^>]*)?>.*?</h2>', heading, body, flags=re.S)
+    toc = '<nav class="article-toc" aria-label="本文目录"><details><summary>本文目录</summary><ol>' + ''.join(entries) + '</ol></details></nav>'
+    return body, toc
+
+
+def build_page(source: str, post: dict, posts: list[dict]) -> str:
     """把通用站点副本改造成某一篇文章的独立页面。"""
     page = source
     slug = post["slug"]
@@ -162,7 +207,13 @@ def build_page(source: str, post: dict) -> str:
         f'<p class="post-lede" id="post-lede">{esc(desc)}</p>',
         1,
     )
-    meta_text = f'{post["date"]}'
+    plain = html.unescape(re.sub(r"<[^>]*>", "", post["body"]))
+    chars = len(re.sub(r"\s+", "", plain))
+    minutes = max(1, (chars + 200) // 400)
+    meta_text = f'{post["date"]} · {chars:,} 字 · 约 {minutes} 分钟'
+    body, toc = add_heading_ids(post["body"])
+    # 横向滚动的表格/代码块可由键盘聚焦；静态模式同样可用。
+    body = re.sub(r'<(pre|table)(?=[\s>])(?![^>]*\btabindex=)', r'<\1 tabindex="0"', body)
     page = page.replace(
         '<p class="post-meta" id="post-meta"></p>',
         f'<p class="post-meta" id="post-meta">{esc(meta_text)}</p>',
@@ -170,8 +221,8 @@ def build_page(source: str, post: dict) -> str:
     )
     page = page.replace(
         '<div class="post-body" id="post-body"></div>',
-        f'<div class="post-body" id="post-body" data-slug="{esc(slug)}">'
-        f"{post['body']}</div>",
+        toc + f'<div class="post-body" id="post-body" data-slug="{esc(slug)}">'
+        f'{body}</div>',
         1,
     )
     page = page.replace(
@@ -180,26 +231,31 @@ def build_page(source: str, post: dict) -> str:
         1,
     )
 
-    # 4. 生成页在 /me/blog/<slug>/ 下，所有资源改绝对路径
-    page = page.replace('src="assets/', 'src="/me/assets/')
-    page = page.replace('srcset="assets/', 'srcset="/me/assets/')
-    # srcset 里的第二个候选仍是相对路径，一并改绝对
-    page = re.sub(r"(,\s*)assets/", r"\1/me/assets/", page)
-    page = page.replace('href="assets/', 'href="/me/assets/')
+    others = [p for p in posts if p["slug"] != slug]
+    related = ([p for p in others if p["topic"] == post["topic"]]
+               + [p for p in others if p["topic"] != post["topic"]])[:2]
+    links = "".join(
+        f'<li><a class="post-more-link" href="blog/{esc(p["slug"])}/">'
+        f'<span class="post-more-title">{esc(p["title"])}</span>'
+        f'<span class="post-more-date num">{esc(p["date"][:7])}</span></a></li>'
+        for p in related)
+    if links:
+        page = page.replace('id="post-more" hidden', 'id="post-more"')
+        page = page.replace('<ol class="post-more-list" id="post-more-list"></ol>',
+                            f'<ol class="post-more-list" id="post-more-list">{links}</ol>')
+    page = page.replace('class="view is-active" data-view="/"', 'class="view" data-view="/"', 1)
+    page = page.replace('class="view" data-view="/post"', 'class="view is-active" data-view="/post"', 1)
 
-    # 5. 只改 HTML 属性里的 hash 链接，不动脚本字符串
-    cut = page.find('<script>\n(function () {')
-    head_body, script = page[:cut], page[cut:]
-    rewrite = {
-        'href="#/"': 'href="/me/"',
-        'href="#/story"': 'href="/me/#/story"',
-        'href="#/football"': 'href="/me/#/football"',
-        'href="#/blog"': 'href="/me/#/blog"',
-        'href="#/tips"': 'href="/me/#/tips"',
-    }
-    for old, new in rewrite.items():
-        head_body = head_body.replace(old, new)
-    page = head_body + script
+    # 4. 两层子目录使用相对资源路径，支持仓库更名或本地预览。
+    page = page.replace('src="assets/', 'src="../../assets/')
+    page = page.replace('srcset="assets/', 'srcset="../../assets/')
+    page = re.sub(r"(,\s*)assets/", r"\1../../assets/", page)
+    page = page.replace('href="assets/', 'href="../../assets/')
+    page = page.replace('href="blog/', 'href="../../blog/')
+    # 5. 永久文章链接、原有 hash 导航与联系人入口保持有效。
+    for route in ('/', '/story', '/football', '/blog', '/tips', '/contact'):
+        link = '../../' if route == '/' else '../../#' + route
+        page = page.replace('href="#' + route + '"', 'href="' + link + '"')
     return page
 
 
@@ -254,11 +310,17 @@ def main() -> None:
     if not posts:
         raise SystemExit("未解析到任何文章，构建终止")
 
+    stamped = stamp_index(source, posts)
     OUT.mkdir(parents=True, exist_ok=True)
     stale = []
+    if check and (stamped != SRC.read_text(encoding="utf-8")):
+        stale.append("index.html (静态文章索引/资产版本)")
+    if not check:
+        SRC.write_text(stamped, encoding="utf-8")
+    source = stamped
     for post in posts:
         target = OUT / post["slug"] / "index.html"
-        content = build_page(source, post)
+        content = build_page(source, post, posts)
         if check:
             actual = target.read_text(encoding="utf-8") if target.exists() else ""
             if strip_ver(actual) != strip_ver(content):

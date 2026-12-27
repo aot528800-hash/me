@@ -16,107 +16,30 @@
   var progress = document.getElementById('progress');
   var root = document.documentElement;
 
-  /* ---------------- 文章库 ----------------
-     正文唯一来源是 assets/articles.html；首页不再内联 25 篇文章，首屏 HTML 体积减半。
-     进入 /blog 或文章页时按需加载，加载完成后补渲染一次。 */
-  // 从 site.js 自身位置反推站点根：换仓库名、换域名或本地预览都不会 404
-  var ARTICLES_URL = (function () {
-    var self = document.querySelector('script[src$="site.js"]');
-    if (!self || !self.src) return '/me/assets/articles.html';
-    return self.src.replace(/assets\/site\.js.*$/, '') + 'assets/articles.html';
-  })();
-  var POSTS = [];
-  var POST_BY_SLUG = {};
-  var artHost = document.getElementById('articles');
-  var articlesReady = false;
-  var articlesLoading = false;
-  var articleWaiters = [];
-
-  function collectPosts() {
-    POSTS.length = 0;
-    POST_BY_SLUG = {};
-    if (!artHost) return;
-    Array.prototype.forEach.call(artHost.querySelectorAll('template[data-art]'), function (t) {
-      var post = {
-        slug: t.getAttribute('data-art'),
-        title: t.getAttribute('data-title') || '',
-        date: t.getAttribute('data-date') || '',
-        desc: t.getAttribute('data-desc') || '',
-        topic: t.getAttribute('data-topic') || '',
-        frag: t.content || null
-      };
-      if (!post.slug) return;
-      // 字数与阅读时长由正文自己算，不写死在属性里，免得改文后对不上
-      var plain = (t.content && t.content.textContent) || '';
-      post.chars = plain.replace(/\s+/g, '').length;
-      post.minutes = Math.max(1, Math.round(post.chars / 400));
-      POSTS.push(post);
-      POST_BY_SLUG[post.slug] = post;
-    });
-  }
-
-  function loadArticles(done) {
-    if (articlesReady) { if (done) done(); return; }
-    if (done) articleWaiters.push(done);
-    if (articlesLoading) return;
-    articlesLoading = true;
-    fetch(ARTICLES_URL).then(function (r) {
-      if (!r.ok) throw new Error('articles HTTP ' + r.status);
-      return r.text();
-    }).then(function (text) {
-      var doc = new DOMParser().parseFromString(text, 'text/html');
-      Array.prototype.forEach.call(doc.querySelectorAll('template[data-art]'), function (t) {
-        artHost.appendChild(document.importNode(t, true));
-      });
-      collectPosts();
-      buildBlogList();
-      articlesReady = true;
-      articlesLoading = false;
-      articleWaiters.splice(0).forEach(function (fn) { fn(); });
-    }).catch(function () {
-      // 取不到文章时保持页面可用：博客列表留空，正文页仍显示静态文章
-      articlesLoading = false;
-      articleWaiters.splice(0).forEach(function (fn) { fn(); });
-    });
-  }
+  /* 博客目录与推荐由构建脚本静态生成，不需要网络加载。
+     旧的 #/blog/slug 地址保留为指向实体文章的跳转。 */
+  var siteScript = document.currentScript;
+  var SITE_ROOT = new URL('../', siteScript.src);
+  var staticPost = root.getAttribute('data-default-slug');
+  var originalTitle = document.title;
+  var articleLinks = Object.create(null);
+  document.querySelectorAll('.blog-row[data-slug]').forEach(function (link) {
+    articleLinks[link.getAttribute('data-slug')] = new URL(link.getAttribute('data-permalink'), SITE_ROOT).href;
+  });
 
   function parseHash(hash) {
-    var h = String(hash || '').replace(/^#/, '');
-    if (!h || h === '/') {
-      // 生成页用 data-default-route 指定落点，避免地址栏出现 #/ 也能打开文章
-      var dr = root.getAttribute('data-default-route');
-      var ds = root.getAttribute('data-default-slug');
-      if (dr && ROUTES.indexOf(dr) > -1) return { route: dr, slug: ds || null };
-      return { route: '/', slug: null };
-    }
-    h = h.replace(/\/+$/, '');
-
+    var h = String(hash || '').replace(/^#/, '').replace(/\/+$/, '');
+    var base = staticPost ? '/post' : '/';
+    if (!h) return { route: base };
+    if (h === 'main') return { route: null, anchor: 'main' };
     var m = /^\/blog\/([A-Za-z0-9_-]+)$/.exec(h);
-    if (m && POST_BY_SLUG[m[1]]) return { route: '/post', slug: m[1] };
-
-    return { route: ROUTES.indexOf(h) > -1 ? h : '/', slug: null };
-  }
-
-  /* ---------------- 滚动淡入（全站动效 #2） ----------------
-     reduced-motion 下不注册 observer，元素由 CSS !important 直接可见。 */
-  var reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var io = null;
-
-  if (!reduceQuery.matches && 'IntersectionObserver' in window) {
-    io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-in');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
-  }
-
-  function observePending() {
-    if (!io) return;
-    var nodes = document.querySelectorAll('.reveal:not(.is-in)');
-    Array.prototype.forEach.call(nodes, function (el) { io.observe(el); });
+    if (m) return articleLinks[m[1]]
+      ? { redirect: articleLinks[m[1]] }
+      : { route: '/blog', missing: true };
+    if (h === '/contact') return { route: '/', anchor: 'contact' };
+    if (h.charAt(0) !== '/' && document.getElementById(h)) return { route: base, anchor: h };
+    if (h === '/post' && !staticPost) return { route: '/blog', missing: true };
+    return ROUTES.indexOf(h) > -1 ? { route: h } : { route: '/', missing: true };
   }
 
   /* ---------------- 阅读进度线（仅 /story） ---------------- */
@@ -142,137 +65,14 @@
      C10：只在路由真的变化时滚回顶部；首次进入不动，保留浏览器原生滚动恢复。 */
   var prevKey = null;
 
-  function renderPost(slug) {
-    var post = POST_BY_SLUG[slug];
-    if (!post) return;
-
-    var h1 = document.getElementById('post-h1');
-    var lede = document.getElementById('post-lede');
-    var meta = document.getElementById('post-meta');
-    var body = document.getElementById('post-body');
-    var footNote = document.getElementById('post-foot-note');
-    if (!body) return;
-
-    if (h1) h1.textContent = post.title;
-    if (lede) lede.textContent = post.desc;
-    if (meta) {
-      meta.textContent = post.date + ' · ' +
-        String(post.chars).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' 字 · 约 ' +
-        post.minutes + ' 分钟';
-    }
-    if (footNote) footNote.textContent = post.date;
-
-    // 生成页正文已静态落位，跳过重绘，但「继续读」仍要补上
-    if (body.getAttribute('data-slug') === slug) { renderMore(post); return; }
-    while (body.firstChild) body.removeChild(body.firstChild);
-    if (post.frag) body.appendChild(post.frag.cloneNode(true));
-    body.setAttribute('data-slug', slug);
-
-    renderMore(post);
-  }
-
-  /* ---------------- 继续读 ----------------
-     相关推荐：同 data-topic 的其它文章取最新的 2 篇；同主题不足时，
-     用全站最新文章补齐到 2 篇。推荐列表与博客列表同样式，点进去就是下一篇。 */
-  var TOPIC_NAME = { investment: '投资', ai: 'AI 与工具', learning: '学习方法', thinking: '思考' };
-
-  function renderMore(post) {
-    var box = document.getElementById('post-more');
-    var list = document.getElementById('post-more-list');
-    if (!box || !list) return;
-
-    var same = POSTS.filter(function (p) { return p !== post && p.topic === post.topic; });
-    var rest = POSTS.filter(function (p) { return p !== post && p.topic !== post.topic; });
-    var pick = same.slice(0, 2);
-    var k = 0;
-    while (pick.length < 2 && k < rest.length) {
-      if (pick.indexOf(rest[k]) === -1) pick.push(rest[k]);
-      k++;
-    }
-
-    while (list.firstChild) list.removeChild(list.firstChild);
-    pick.forEach(function (p) {
-      var li = document.createElement('li');
-      var a = document.createElement('a');
-      a.href = '/me/blog/' + p.slug + '/';
-      a.className = 'post-more-link';
-      var t = document.createElement('span');
-      t.className = 'post-more-title';
-      t.textContent = p.title;
-      var meta = document.createElement('span');
-      meta.className = 'post-more-date num';
-      meta.textContent = (p.date || '').slice(0, 7);
-      a.appendChild(t);
-      a.appendChild(meta);
-      li.appendChild(a);
-      list.appendChild(li);
-    });
-    box.hidden = pick.length === 0;
-  }
-
-  function buildBlogList() {
-    var list = document.querySelector('.blog-list');
-    if (!list || !POSTS.length) return;
-
-    while (list.firstChild) list.removeChild(list.firstChild);
-
-    var lastYear = null;
-    POSTS.forEach(function (p) {
-      var year = (p.date || '').slice(0, 4);
-      if (year && year !== lastYear) {
-        var y = document.createElement('div');
-        y.className = 'blog-year num';
-        y.textContent = year;
-        list.appendChild(y);
-        lastYear = year;
-      }
-
-      var row = document.createElement('a');
-      row.className = 'blog-row';
-      row.href = '/me/blog/' + p.slug + '/';
-
-      var meta = document.createElement('span');
-      meta.className = 'blog-meta';
-
-      var d = document.createElement('span');
-      d.className = 'num';
-      d.textContent = (p.date || '').slice(5);
-
-      // 阅读时长不进列表：日期 + 标题 + 一句话摘要已经够判断要不要点
-      meta.appendChild(d);
-
-      // h2 不是 h3：页面 h1 是「博客」，列表项再往下跳一级会出现 heading-order 违规
-      var t = document.createElement('h2');
-      t.className = 'blog-title';
-      t.textContent = p.title;
-
-      var s = document.createElement('span');
-      s.className = 'blog-desc';
-      s.textContent = p.desc;
-
-      row.appendChild(meta);
-      row.appendChild(t);
-      row.appendChild(s);
-      list.appendChild(row);
-    });
-
-    var count = document.getElementById('blog-count');
-    if (count) {
-      var years = POSTS.map(function (p) { return (p.date || '').slice(0, 4); })
-                       .filter(Boolean).sort();
-      count.textContent = POSTS.length + ' 篇 · ' +
-        (years.length ? years[0] + ' – ' + years[years.length - 1] : '');
-    }
-  }
-
   function markZoomable() {
     /* 给当前可见视图里的图片和 SVG 信息图补上「可点、可聚焦」的语义。
        只标语义，不绑事件——点击统一走下面的 document 委托，博客正文后渲染也覆盖得到。 */
     var nodes = document.querySelectorAll('.view img, .view svg.art-fig');
     Array.prototype.forEach.call(nodes, function (el) {
       if (el.closest('.lightbox')) return;
-      // 二维码只保留点击放大，不进 Tab 顺序，避免键盘用户停在无法操作的停靠点
-      if (!el.closest('.contact-qr') && !el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+      // 键盘和鼠标用户都能放大图像（包括二维码）。
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
       if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
       if (!el.hasAttribute('aria-label')) {
         var label = el.getAttribute('alt') || el.getAttribute('aria-label') || '图片';
@@ -281,56 +81,96 @@
     });
   }
 
+  function syncNav(route) {
+    document.querySelectorAll('.site-nav a').forEach(function (a) {
+      var target = new URL(a.href).hash.replace(/^#/, '');
+      if (target === (route === '/post' ? '/blog' : route)) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  function showMissing(route) {
+    var toast = document.querySelector('.route-toast');
+    if (toast) toast.remove();
+    toast = document.createElement('div');
+    toast.className = 'route-toast';
+    toast.setAttribute('role', 'status');
+    toast.textContent = route === '/blog' ? '没找到这篇文章，已返回全部文章。' : '这个地址不存在，已返回首页。';
+    document.body.appendChild(toast);
+    setTimeout(function () { toast.remove(); }, 6000);
+  }
+
   function applyRoute() {
     var parsed = parseHash(window.location.hash);
-    var route = parsed.route;
-    var key = route + (parsed.slug ? '/' + parsed.slug : '');
-    var changed = prevKey !== null && key !== prevKey;
-
-    // 博客列表与文章页依赖文章库；未加载完先挂起，加载完自动重跑本函数
-    if ((route === '/blog' || route === '/post') && !articlesReady) {
-      loadArticles(function () { applyRoute(); });
-      return;
-    }
-
-    if (route === '/post') renderPost(parsed.slug);
-
+    if (parsed.redirect) { window.location.replace(parsed.redirect); return; }
+    var route = parsed.route || root.getAttribute('data-route') || '/';
+    var changed = prevKey !== null && route !== prevKey;
     views.forEach(function (view) {
       view.classList.toggle('is-active', view.getAttribute('data-view') === route);
     });
     root.setAttribute('data-route', route);
-
-    var post = parsed.slug ? POST_BY_SLUG[parsed.slug] : null;
-    document.title = post ? post.title + ' — Chew Teck Wai' : TITLES[route];
-
-    if (changed) window.scrollTo(0, 0);
-    prevKey = key;
-
-    observePending();
+    root.classList.add('js');
+    document.title = route === '/post' && staticPost ? originalTitle : TITLES[route];
+    syncNav(route);
+    if (parsed.anchor) {
+      var anchor = document.getElementById(parsed.anchor);
+      if (anchor) anchor.scrollIntoView();
+    } else if (changed) {
+      window.scrollTo(0, 0);
+      var heading = document.querySelector('.view.is-active h1');
+      if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({preventScroll: true}); }
+    }
+    prevKey = route;
     queueProgress();
-    /* 图片放大：给当前视图里的图补上「可点」的语义与键盘可达性 */
     markZoomable();
+    if (parsed.missing) showMissing(route);
   }
 
-  collectPosts();
-  buildBlogList();
-
-  if (!window.location.hash && !root.getAttribute('data-default-route')) {
-    try { window.history.replaceState(null, '', '#/'); } catch (e) {}
-  }
-
+  /* 保持正文跳转为焦点操作，不把 #main 交给路由。 */
+  var skip = document.querySelector('.skip-link');
+  if (skip) skip.addEventListener('click', function (e) {
+    e.preventDefault();
+    var main = document.getElementById('main');
+    main.focus({preventScroll: true});
+    main.scrollIntoView();
+  });
   window.addEventListener('hashchange', applyRoute);
   applyRoute();
-  // 首屏渲染不阻塞；文章库异步到位后再补一次渲染，博客列表与继续读才出现
-  loadArticles(function () { applyRoute(); });
 
-  /* 页头「联系我」：切回首页后滚到二维码区 */
+  /* 联系入口在当前页已经位于该地址时，hashchange 不会触发。 */
   document.querySelectorAll('[data-contact]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      setTimeout(function () {
-        var el = document.getElementById('contact');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 60);
+    a.addEventListener('click', function (e) {
+      if (a.href === window.location.href) { e.preventDefault(); applyRoute(); }
+    });
+  });
+
+  /* 提示词和代码原样复制，不包含按钮文字；不支持剪贴板时允许手动选中。 */
+  document.querySelectorAll('.post-body pre > code').forEach(function (code) {
+    var wrap = document.createElement('div');
+    wrap.className = 'code-actions';
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'code-copy';
+    button.textContent = '复制';
+    button.setAttribute('aria-label', '复制此代码或提示词');
+    var status = document.createElement('span');
+    status.setAttribute('role', 'status');
+    wrap.appendChild(button);
+    wrap.appendChild(status);
+    code.parentNode.before(wrap);
+    button.addEventListener('click', function () {
+      function manual() {
+        var range = document.createRange();
+        range.selectNodeContents(code);
+        var selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = '已选中文本，请手动复制';
+      }
+      if (!navigator.clipboard || !navigator.clipboard.writeText) { manual(); return; }
+      navigator.clipboard.writeText(code.textContent).then(function () {
+        status.textContent = '已复制';
+      }, manual);
     });
   });
 
@@ -542,51 +382,4 @@
     /* 灯箱里图片自己抛错时（本地 file:// 也能触发），保持关闭态即可，不弹提示 */
     lbStage.addEventListener('error', function () { lbShut(); }, true);
   }
-})();
-
-/* a11y：当前页导航项加 aria-current=page（读屏可播报） */
-(function(){
-  var nav = document.querySelector('.site-nav');
-  if(!nav) return;
-  function sync(){
-    var r = document.documentElement.getAttribute('data-route') || '/';
-    if (r.length > 1) r = r.replace(/\/+$/,'');
-    nav.querySelectorAll('a').forEach(function(a){
-      var h = (a.getAttribute('href')||'').replace(/^#/,'');
-      if (h === r) a.setAttribute('aria-current','page');
-      else a.removeAttribute('aria-current');
-    });
-  }
-  window.addEventListener('hashchange', function(){ setTimeout(sync, 0); });
-  window.addEventListener('load', function(){ setTimeout(sync, 0); });
-  sync();
-})();
-
-/* 9.Navigation：地址不存在时给出提示（原本静默回首页） */
-(function(){
-  var toast = null, timer = null;
-  function dismiss(){ if (toast && toast.parentNode) toast.parentNode.removeChild(toast); toast = null; clearTimeout(timer); }
-  function show(){
-    if (toast) return;
-    toast = document.createElement('div');
-    toast.className = 'route-toast';
-    toast.setAttribute('role', 'status');
-    toast.setAttribute('aria-live', 'polite');
-    toast.textContent = '这个地址没找到，已经带你回首页了。点一下关闭。';
-    toast.addEventListener('click', dismiss);
-    document.body.appendChild(toast);
-    timer = setTimeout(dismiss, 6000);
-  }
-  function check(){
-    setTimeout(function(){
-      var h = location.hash.replace(/^#/, '');
-      if (!h || h === '/' || h === '') return;
-      var route = document.documentElement.getAttribute('data-route') || '/';
-      var known = ['/story','/football','/blog','/contact','/post','/'];
-      var isPost = /^\/post\//.test(h) || /^\/blog\//.test(h);
-      if (!isPost && known.indexOf(h) === -1 && route === '/') show();
-    }, 120);
-  }
-  window.addEventListener('hashchange', check);
-  window.addEventListener('load', check);
 })();

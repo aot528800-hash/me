@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#121820" media="(prefers-color-scheme:dark)">
 <title>我没学过编程，是怎样用 AI 搭建一个学生资助政策查询网站的？ — Chew Teck Wai</title>
 <meta name="description" content="从重复答疑出发，给资助同行的零基础 AI 建站实操指南">
-<link rel="icon" href="/me/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 
 <!-- B2 首页 OG / Twitter / canonical 一套。静态写死，不靠 JS（微信爬虫不执行 JS）
      地址用的是 DEPLOY.md 方案 A 的落地地址（仓库 me）。**哪天买了自己的域名，只改这三行**
@@ -32,9 +32,8 @@
 <!-- B1 结构化数据：只放已授权事实，域名未定不写 url -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "我没学过编程，是怎样用 AI 搭建一个学生资助政策查询网站的？", "description": "从重复答疑出发，给资助同行的零基础 AI 建站实操指南", "datePublished": "2026-12-27", "author": {"@type": "Person", "name": "Chew Teck Wai"}}</script>
 
-<!-- JS 门控第一层：必须在 CSS 之前加上 js 类，禁用 JS 时正文 100% 可读（PRD S2） -->
-<script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="/me/assets/site.css?v=0c902d85">
+<!-- 路由初始化成功后由 site.js 启用视图切换；脚本失败时保持静态内容可读。 -->
+<link rel="stylesheet" href="../../assets/site.css?v=5ae908aa">
 </head>
 <body>
 <a class="skip-link" href="#main">跳到正文</a>
@@ -47,24 +46,24 @@
 <!-- B-0 全站公共 Header：静态不吸顶，右侧导航 3 项 -->
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/me/" lang="en">Chew Teck Wai</a>
+    <a class="brand" href="../../" lang="en">Chew Teck Wai</a>
     <div class="header-nav-wrap">
       <nav class="site-nav" aria-label="主导航">
-        <a href="/me/#/story">时间线</a>
-        <a href="/me/#/football">足球</a>
-        <a href="/me/#/blog">博客</a>
+        <a href="../../#/story">时间线</a>
+        <a href="../../#/football">足球</a>
+        <a href="../../#/blog">博客</a>
       </nav>
-      <a class="btn btn--blue header-cta" href="/me/" data-contact>联系我</a>
+      <a class="btn btn--blue header-cta" href="../../#/contact" data-contact>联系我</a>
     </div>
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 
   <!-- ======================================================================
        视图 1 · 首页（PRD v1.2 附录 A.2，4 个区块）
        ====================================================================== -->
-  <div class="view is-active" data-view="/" id="view-home">
+  <div class="view" data-view="/" id="view-home">
 
     <!-- 区块 ① Hero：PRD M1 / 内容清单 A-① / 设计规范 B-2 -->
     <section class="section" aria-labelledby="hero-name">
@@ -75,9 +74,9 @@
             <div class="hero-text">
               <p class="hero-big">踢球二十多年<br>毕业进银行，干了五年，辞职<br>去高校做辅导员，写公众号<br><em>2022 年 9 月起做学生资助</em></p>
               <p class="btn-row">
-                <a class="btn btn--ink" href="/me/#/story">时间线</a>
-                <a class="btn btn--blue" href="/me/#/football">足球记录</a>
-                <a class="btn btn--ghost" href="/me/#/blog">博客</a>
+                <a class="btn btn--ink" href="../../#/story">时间线</a>
+                <a class="btn btn--blue" href="../../#/football">足球记录</a>
+                <a class="btn btn--ghost" href="../../#/blog">博客</a>
               </p>
             </div>
             <div class="hero-media">
@@ -87,7 +86,7 @@
                    46KB 的 WebP，比原来 53KB 的 256px PNG 还小，却清晰一倍。
                    没用 AVIF：36KB 更小，但 GitHub Pages 的 .avif MIME 无法在本机验证，
                    <source> 加载失败不会回落到 <img>，赌不起。 -->
-              <img src="/me/assets/avatar-640.webp" alt="Chew Teck Wai 的线稿肖像" width="640" height="640" decoding="async" fetchpriority="high">
+              <img src="../../assets/avatar-640.webp" alt="Chew Teck Wai 的线稿肖像" width="640" height="640" decoding="async" fetchpriority="high">
               </div>
             </div>
           </div>
@@ -133,7 +132,7 @@
             <p class="tl-org">华东交通大学 <span class="tl-place">· 教育学硕士，和工作同期读的</span></p>
           </li>
         </ol>
-        <p class="turn-more"><a class="link" href="/me/#/story">完整时间线 <span class="arrow" aria-hidden="true">↗</span></a></p>
+        <p class="turn-more"><a class="link" href="../../#/story">完整时间线 <span class="arrow" aria-hidden="true">↗</span></a></p>
       </div>
     </section>
 
@@ -244,25 +243,25 @@
         </div>
         <div class="photo-strip">
           <figure>
-            <img src="/me/assets/photos/trip-google.webp" alt="美国山景城 Google 总部 1625 Charleston Road 的门牌，一个人站在牌旁" width="1000" height="750" loading="lazy" decoding="async" srcset="/me/assets/photos/trip-google-640.webp 640w, /me/assets/photos/trip-google.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <img src="../../assets/photos/trip-google.webp" alt="美国山景城 Google 总部 1625 Charleston Road 的门牌，一个人站在牌旁" width="1000" height="750" loading="lazy" decoding="async" srcset="../../assets/photos/trip-google-640.webp 640w, ../../assets/photos/trip-google.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">2017 · 美国 · 山景城</span><span class="photo-rec-val">Google 总部，门牌 1625 Charleston Road。三个星期里的一天。</span></figcaption>
           </figure>
           <figure>
-            <img src="/me/assets/photos/trip-pier.webp" alt="美国圣莫尼卡海滩的栈桥旁留影，身后是摩天轮" width="1000" height="750" loading="lazy" decoding="async" srcset="/me/assets/photos/trip-pier-640.webp 640w, /me/assets/photos/trip-pier.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <img src="../../assets/photos/trip-pier.webp" alt="美国圣莫尼卡海滩的栈桥旁留影，身后是摩天轮" width="1000" height="750" loading="lazy" decoding="async" srcset="../../assets/photos/trip-pier-640.webp 640w, ../../assets/photos/trip-pier.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">2017 · 美国 · 圣莫尼卡</span><span class="photo-rec-val">海滩栈桥和摩天轮</span></figcaption>
           </figure>
           <figure>
-            <img src="/me/assets/photos/trip-friend.webp" alt="室内，年长男士搭着同伴肩膀，右边穿深色 T 恤的人双手竖起大拇指" width="1000" height="750" loading="lazy" decoding="async" srcset="/me/assets/photos/trip-friend-640.webp 640w, /me/assets/photos/trip-friend.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <img src="../../assets/photos/trip-friend.webp" alt="室内，年长男士搭着同伴肩膀，右边穿深色 T 恤的人双手竖起大拇指" width="1000" height="750" loading="lazy" decoding="async" srcset="../../assets/photos/trip-friend-640.webp 640w, ../../assets/photos/trip-friend.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">2017 · 美国 · 旧金山</span><span class="photo-rec-val">和一位大学教授的合影</span></figcaption>
           </figure>
         </div>
         <div class="photo-strip photo-strip--two photo-strip--wide">
           <figure>
-            <img src="/me/assets/photos/trip-au-poster.webp" alt="大字海报：一个人背对镜头坐在长椅上，身后是弧线" width="1000" height="667" loading="lazy" decoding="async" srcset="/me/assets/photos/trip-au-poster-640.webp 640w, /me/assets/photos/trip-au-poster.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <img src="../../assets/photos/trip-au-poster.webp" alt="大字海报：一个人背对镜头坐在长椅上，身后是弧线" width="1000" height="667" loading="lazy" decoding="async" srcset="../../assets/photos/trip-au-poster-640.webp 640w, ../../assets/photos/trip-au-poster.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">澳大利亚</span><span class="photo-rec-val">一张大字海报，一个人背对镜头坐在长椅上</span></figcaption>
           </figure>
           <figure>
-            <img src="/me/assets/photos/trip-au-street.webp" alt="街边店铺前，三个人沿着人行道往前走，头上是遮阳棚" width="1000" height="659" loading="lazy" decoding="async" srcset="/me/assets/photos/trip-au-street-640.webp 640w, /me/assets/photos/trip-au-street.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <img src="../../assets/photos/trip-au-street.webp" alt="街边店铺前，三个人沿着人行道往前走，头上是遮阳棚" width="1000" height="659" loading="lazy" decoding="async" srcset="../../assets/photos/trip-au-street-640.webp 640w, ../../assets/photos/trip-au-street.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">澳大利亚</span><span class="photo-rec-val">遮阳棚下的店铺前，几个人沿着人行道往前走</span></figcaption>
           </figure>
         </div>
@@ -293,7 +292,7 @@
             </ul>
           </div>
           <div class="office-side">
-            <a class="ct-tips-link" href="/me/#/tips">班级小贴士 · 请假怎么办 <span aria-hidden="true">↗</span></a>
+            <a class="ct-tips-link" href="../../#/tips">班级小贴士 · 请假怎么办 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
 
@@ -301,14 +300,14 @@
           <p class="contact-kicker">网上 · 也可以这样找到我</p>
           <ul class="contact-list">
             <li class="contact-item">
-              <span class="contact-qr"><img src="/me/assets/qr-wechat-2x.png" alt="个人微信二维码" width="168" height="168" loading="lazy" decoding="async"></span>
+              <span class="contact-qr"><img src="../../assets/qr-wechat-2x.png" alt="个人微信二维码" width="168" height="168" loading="lazy" decoding="async"></span>
               <div class="contact-text">
                 <p class="contact-name">微信</p>
                 <p class="contact-desc">扫码添加，注明来意</p>
               </div>
             </li>
             <li class="contact-item">
-              <span class="contact-qr"><img src="/me/assets/qr-mp-2x.png" alt="微信公众号「停不下来的独行侠」二维码" width="168" height="168" loading="lazy" decoding="async"></span>
+              <span class="contact-qr"><img src="../../assets/qr-mp-2x.png" alt="微信公众号「停不下来的独行侠」二维码" width="168" height="168" loading="lazy" decoding="async"></span>
               <div class="contact-text">
                 <p class="contact-name">公众号 · 停不下来的独行侠</p>
                 <p class="contact-desc">写点政策、数据和钱的事，尽量说人话</p>
@@ -410,7 +409,7 @@
           </ol>
           <div class="photo-strip photo-strip--one">
             <figure>
-              <img src="/me/assets/photos/bank-steps.webp" alt="坐在大楼内的绿色台阶上，身后是一面红色圆形标志" width="1000" height="750" loading="lazy" decoding="async" srcset="/me/assets/photos/bank-steps-640.webp 640w, /me/assets/photos/bank-steps.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+              <img src="../../assets/photos/bank-steps.webp" alt="坐在大楼内的绿色台阶上，身后是一面红色圆形标志" width="1000" height="750" loading="lazy" decoding="async" srcset="../../assets/photos/bank-steps-640.webp 640w, ../../assets/photos/bank-steps.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
               <figcaption class="photo-rec"><span class="photo-rec-key">中国银行</span><span class="photo-rec-val">楼里的绿色台阶，身后一面红色圆标。年份已经模糊了，这两样颜色还记得清楚。</span></figcaption>
             </figure>
           </div>
@@ -609,7 +608,7 @@
                与上面 2012.5.22–29 秦皇岛那条记录对应。 -->
           <div class="photo-strip photo-strip--one">
             <figure>
-              <img src="/me/assets/photos/football-trophy-2012.webp" alt="穿着蓝色运动外套和白色球裤，手举奖杯站在赛场横幅前" width="1000" height="750" loading="lazy" decoding="async" srcset="/me/assets/photos/football-trophy-2012-640.webp 640w, /me/assets/photos/football-trophy-2012.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+              <img src="../../assets/photos/football-trophy-2012.webp" alt="穿着蓝色运动外套和白色球裤，手举奖杯站在赛场横幅前" width="1000" height="750" loading="lazy" decoding="async" srcset="../../assets/photos/football-trophy-2012-640.webp 640w, ../../assets/photos/football-trophy-2012.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
               <figcaption class="photo-rec"><span class="photo-rec-key">2012.5 · 秦皇岛</span><span class="photo-rec-val">领奖时手举奖杯，横幅写着「2011-2012 李宁中国大学生足球联赛（北区决赛）」。</span></figcaption>
             </figure>
           </div>
@@ -660,37 +659,37 @@
 
         <div class="photo-strip photo-strip--two">
           <figure>
-            <img src="/me/assets/photos/football-stand.webp" alt="坐在体育场看台上，胸前挂着赛事证件，身后是坐满人的看台" width="1000" height="750" loading="lazy" decoding="async" srcset="/me/assets/photos/football-stand-640.webp 640w, /me/assets/photos/football-stand.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <img src="../../assets/photos/football-stand.webp" alt="坐在体育场看台上，胸前挂着赛事证件，身后是坐满人的看台" width="1000" height="750" loading="lazy" decoding="async" srcset="../../assets/photos/football-stand-640.webp 640w, ../../assets/photos/football-stand.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">2009.8 · 长沙</span><span class="photo-rec-val">第十届全国中学生运动会 全国总决赛（高中组）看台留影，胸前挂着赛事证件，身后坐满了人。</span></figcaption>
           </figure>
           <figure>
-            <img src="/me/assets/photos/football-match-a.webp" alt="2018 年中国职工足球联赛总决赛现场，几名球员在争抢球" width="1000" height="750" loading="lazy" decoding="async" srcset="/me/assets/photos/football-match-a-640.webp 640w, /me/assets/photos/football-match-a.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <img src="../../assets/photos/football-match-a.webp" alt="2018 年中国职工足球联赛总决赛现场，几名球员在争抢球" width="1000" height="750" loading="lazy" decoding="async" srcset="../../assets/photos/football-match-a-640.webp 640w, ../../assets/photos/football-match-a.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">2018.11 · 惠州</span><span class="photo-rec-val">中国职工足球联赛总决赛，十一人制行业组。几名球员在场上争抢球的瞬间。</span></figcaption>
           </figure>
           <figure>
-            <img src="/me/assets/photos/football-match-b.webp" alt="2018 年江津的明星公益足球赛，红色球衣 16 号球员站在场上，旁边是当值裁判" width="1000" height="665" loading="lazy" decoding="async" srcset="/me/assets/photos/football-match-b-640.webp 640w, /me/assets/photos/football-match-b.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <img src="../../assets/photos/football-match-b.webp" alt="2018 年江津的明星公益足球赛，红色球衣 16 号球员站在场上，旁边是当值裁判" width="1000" height="665" loading="lazy" decoding="async" srcset="../../assets/photos/football-match-b-640.webp 640w, ../../assets/photos/football-match-b.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">2018.10 · 江津</span><span class="photo-rec-val">江津 2018「踢遍重庆」足球合作发展研讨会的明星公益足球赛，江津区男子足球队对阵川渝明星联队。16 号是本人，旁边是当值裁判。</span></figcaption>
           </figure>
           <figure>
-            <img src="/me/assets/photos/football-2018-huizhou.webp" alt="2018 年中国职工足球联赛总决赛现场，红色球衣球员在场上跑动，看台背景板印着赛事名称" width="1000" height="667" loading="lazy" decoding="async" srcset="/me/assets/photos/football-2018-huizhou-640.webp 640w, /me/assets/photos/football-2018-huizhou.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <img src="../../assets/photos/football-2018-huizhou.webp" alt="2018 年中国职工足球联赛总决赛现场，红色球衣球员在场上跑动，看台背景板印着赛事名称" width="1000" height="667" loading="lazy" decoding="async" srcset="../../assets/photos/football-2018-huizhou-640.webp 640w, ../../assets/photos/football-2018-huizhou.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">2018.11 · 惠州</span><span class="photo-rec-val">中国职工足球联赛总决赛，十一人制行业组。红色球衣在场上跑动，背景板印着「2018 中国足球发展基金会杯」。</span></figcaption>
           </figure>
         </div>
         <div class="photo-strip photo-strip--two photo-strip--wide">
           <figure>
-            <img src="/me/assets/photos/football-team-group.webp" alt="2021 年江津区第四届运动会的队内合影，二十多名队员，白蓝球衣，前排坐在长椅上" width="1000" height="667" loading="lazy" decoding="async" srcset="/me/assets/photos/football-team-group-640.webp 640w, /me/assets/photos/football-team-group.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <img src="../../assets/photos/football-team-group.webp" alt="2021 年江津区第四届运动会的队内合影，二十多名队员，白蓝球衣，前排坐在长椅上" width="1000" height="667" loading="lazy" decoding="async" srcset="../../assets/photos/football-team-group-640.webp 640w, ../../assets/photos/football-team-group.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">2021.10 · 江津</span><span class="photo-rec-val">「三五三三杯」江津区第四届运动会 · 足球项目（在津高校组）的队内合影，二十多人，白蓝球衣，前排坐在长椅上，球摆在脚边。</span></figcaption>
           </figure>
           <figure>
-            <img src="/me/assets/photos/football-team-lineup.webp" alt="11 名队员的赛前合影，白色球衣，胸前印着中国银行与中信的标识" width="1000" height="750" loading="lazy" decoding="async" srcset="/me/assets/photos/football-team-lineup-640.webp 640w, /me/assets/photos/football-team-lineup.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <img src="../../assets/photos/football-team-lineup.webp" alt="11 名队员的赛前合影，白色球衣，胸前印着中国银行与中信的标识" width="1000" height="750" loading="lazy" decoding="async" srcset="../../assets/photos/football-team-lineup-640.webp 640w, ../../assets/photos/football-team-lineup.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">2016.9 · 天津滨海新区</span><span class="photo-rec-val">首届全国行业职工足球联赛赛前合影，中国银行与国安梯队联合组队、代表中国金融体协。</span></figcaption>
           </figure>
           <figure>
-            <img src="/me/assets/photos/football-team-talk.webp" alt="赛前准备会，一个人站在前面讲解，队员穿红色球衣坐成一排听" width="1000" height="667" loading="lazy" decoding="async" srcset="/me/assets/photos/football-team-talk-640.webp 640w, /me/assets/photos/football-team-talk.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <img src="../../assets/photos/football-team-talk.webp" alt="赛前准备会，一个人站在前面讲解，队员穿红色球衣坐成一排听" width="1000" height="667" loading="lazy" decoding="async" srcset="../../assets/photos/football-team-talk-640.webp 640w, ../../assets/photos/football-team-talk.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">赛前准备会</span><span class="photo-rec-val">一个人站在前面讲，队员穿红色球衣坐成一排听，前面架着投影。</span></figcaption>
           </figure>
           <figure>
-            <img src="/me/assets/photos/football-award-team.webp" alt="2009 年全国中学生足球联赛总决赛赛后合影，白色球衣配红色短裤，几名队员胸前挂着奖牌" width="670" height="502" loading="lazy" decoding="async" srcset="/me/assets/photos/football-award-team-640.webp 640w, /me/assets/photos/football-award-team.webp 670w" sizes="(min-width:768px) 670px, 92vw">
+            <img src="../../assets/photos/football-award-team.webp" alt="2009 年全国中学生足球联赛总决赛赛后合影，白色球衣配红色短裤，几名队员胸前挂着奖牌" width="670" height="502" loading="lazy" decoding="async" srcset="../../assets/photos/football-award-team-640.webp 640w, ../../assets/photos/football-award-team.webp 670w" sizes="(min-width:768px) 670px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">2009.7 · 重庆</span><span class="photo-rec-val">全国中学生足球联赛（俗称「耐克杯」）全国总决赛（高中组）赛后合影，全国亚军。白色球衣、红色短裤，胸前挂着奖牌。19 号是本人。</span></figcaption>
           </figure>
         </div>
@@ -717,7 +716,7 @@
           </div>
           <div class="photo-strip photo-strip--doc">
             <figure>
-              <img src="/me/assets/photos/football-coach-champion-2021.webp" alt="一支穿青绿色球衣的球队在草地上合影，队员挂着奖牌、举起双手，中间的人把一张奖状举过头顶" width="1400" height="933" loading="lazy" decoding="async" srcset="/me/assets/photos/football-coach-champion-2021-640.webp 640w, /me/assets/photos/football-coach-champion-2021.webp 1400w" sizes="(min-width:768px) 1000px, 92vw">
+              <img src="../../assets/photos/football-coach-champion-2021.webp" alt="一支穿青绿色球衣的球队在草地上合影，队员挂着奖牌、举起双手，中间的人把一张奖状举过头顶" width="1400" height="933" loading="lazy" decoding="async" srcset="../../assets/photos/football-coach-champion-2021-640.webp 640w, ../../assets/photos/football-coach-champion-2021.webp 1400w" sizes="(min-width:768px) 1000px, 92vw">
               <figcaption class="photo-rec"><span class="photo-rec-key">2021.10 · 江津 · 在津高校组第一名</span><span class="photo-rec-val">领奖后的全队合影，队员挂着奖牌，中间把奖状举过头顶。奖状上的字过曝看不清。</span></figcaption>
             </figure>
           </div>
@@ -741,8 +740,41 @@
       <div class="container">
         <div class="blog-wrap">
           <h1 class="h1" id="blog-h1">博客</h1>
-          <p class="blog-count num" id="blog-count"></p>
-          <div class="blog-list"></div>
+          <p class="blog-count num" id="blog-count">26 篇 · 2020 – 2026</p>
+          <div class="blog-list">
+<!-- BLOG_INDEX_START -->
+<div class="blog-year num">2026</div>
+<a class="blog-row" data-slug="ai-student-aid-website" data-permalink="blog/ai-student-aid-website/" href="../../blog/ai-student-aid-website/"><span class="blog-meta"><span class="num">12.27</span></span><h2 class="blog-title">我没学过编程，是怎样用 AI 搭建一个学生资助政策查询网站的？</h2><span class="blog-desc">从重复答疑出发，给资助同行的零基础 AI 建站实操指南</span></a>
+<a class="blog-row" data-slug="typewords" data-permalink="blog/typewords/" href="../../blog/typewords/"><span class="blog-meta"><span class="num">11.15</span></span><h2 class="blog-title">白嫖了一个 1.1 万星的开源背单词工具，网页直接用，不用下载</h2><span class="blog-desc">免费、不注册、50 多套词库；我装过本地版，有三个坑。</span></a>
+<a class="blog-row" data-slug="why-not-buy-house" data-permalink="blog/why-not-buy-house/" href="../../blog/why-not-buy-house/"><span class="blog-meta"><span class="num">11.15</span></span><h2 class="blog-title">我为什么不建议现在就买房</h2><span class="blog-desc">把一套房子 30 年要付出去的钱摆成两行，再谈要不要买。</span></a>
+<a class="blog-row" data-slug="cost-you-cannot-see" data-permalink="blog/cost-you-cannot-see/" href="../../blog/cost-you-cannot-see/"><span class="blog-meta"><span class="num">11.12</span></span><h2 class="blog-title">投资里最贵的那笔钱，账上看不见</h2><span class="blog-desc">0.2% 和 1.5% 只差 1.3 个点，30 年后差 221 万。</span></a>
+<a class="blog-row" data-slug="ai-cannot-judge" data-permalink="blog/ai-cannot-judge/" href="../../blog/ai-cannot-judge/"><span class="blog-meta"><span class="num">11.08</span></span><h2 class="blog-title">AI 能给你答案，给不了你判断</h2><span class="blog-desc">它写的比你好，但前提对不对，只有你知道。</span></a>
+<a class="blog-row" data-slug="three-hours-interview" data-permalink="blog/three-hours-interview/" href="../../blog/three-hours-interview/"><span class="blog-meta"><span class="num">07.16</span></span><h2 class="blog-title">花三小时看了一场访谈</h2><span class="blog-desc">马斯克和彼得·迪亚曼迪斯那场对谈，我分两天看完，有一段倒回去听了三遍。</span></a>
+<a class="blog-row" data-slug="deep-reading-method" data-permalink="blog/deep-reading-method/" href="../../blog/deep-reading-method/"><span class="blog-meta"><span class="num">07.15</span></span><h2 class="blog-title">一套可以反复复用的深度读书方法：读完一本书，真正解决一个难题</h2><span class="blog-desc">读书方法：读完整本、解决一个真问题，而不是打卡</span></a>
+<a class="blog-row" data-slug="socratopia" data-permalink="blog/socratopia/" href="../../blog/socratopia/"><span class="blog-meta"><span class="num">07.14</span></span><h2 class="blog-title">Socratopia：一个不给答案的 AI 学习工具</h2><span class="blog-desc">一个不给答案的 AI 学习工具，逼你自己想</span></a>
+<a class="blog-row" data-slug="learn-by-doing" data-permalink="blog/learn-by-doing/" href="../../blog/learn-by-doing/"><span class="blog-meta"><span class="num">07.13</span></span><h2 class="blog-title">有一种学习方法我用了六年才知道它不算学习</h2><span class="blog-desc">在银行学的那些，辞职以后基本用不上。后来换了个学法。</span></a>
+<a class="blog-row" data-slug="middle-age-bitterness" data-permalink="blog/middle-age-bitterness/" href="../../blog/middle-age-bitterness/"><span class="blog-meta"><span class="num">05.09</span></span><h2 class="blog-title">中年人的戾气，不是性格问题，是商业模式问题</h2><span class="blog-desc">戾气不是性格，是处境；没人为你的情绪买单</span></a>
+<a class="blog-row" data-slug="involution-trap" data-permalink="blog/involution-trap/" href="../../blog/involution-trap/"><span class="blog-meta"><span class="num">04.06</span></span><h2 class="blog-title">内卷：达尔文的恶魔陷阱</h2><span class="blog-desc">内卷不是努力，是达尔的磨盘</span></a>
+<a class="blog-row" data-slug="shackles-of-meaning" data-permalink="blog/shackles-of-meaning/" href="../../blog/shackles-of-meaning/"><span class="blog-meta"><span class="num">04.05</span></span><h2 class="blog-title">意义的枷锁：“普通”为何成了这个时代的奢侈品？</h2><span class="blog-desc">普通人的「意义」，在哪个时代都不便宜</span></a>
+<a class="blog-row" data-slug="shedding-shell" data-permalink="blog/shedding-shell/" href="../../blog/shedding-shell/"><span class="blog-meta"><span class="num">04.05</span></span><h2 class="blog-title">脱壳时刻：AI迫使我们告别技能身份，回归“你是谁”</h2><span class="blog-desc">AI 拿走技能后，剩下的那个你才是你</span></a>
+<a class="blog-row" data-slug="own-your-brain" data-permalink="blog/own-your-brain/" href="../../blog/own-your-brain/"><span class="blog-meta"><span class="num">03.13</span></span><h2 class="blog-title">从租用大脑到拥有大脑</h2><span class="blog-desc">在自己硬盘上跑模型之后，我重新理解「拥有」和「租用」这两个词。</span></a>
+<a class="blog-row" data-slug="no-pre-made-knowledge" data-permalink="blog/no-pre-made-knowledge/" href="../../blog/no-pre-made-knowledge/"><span class="blog-meta"><span class="num">02.27</span></span><h2 class="blog-title">别吃知识的预制菜</h2><span class="blog-desc">把一本书压成三条要点，是一种很隐蔽的偷懒。</span></a>
+<a class="blog-row" data-slug="broad-interests" data-permalink="blog/broad-interests/" href="../../blog/broad-interests/"><span class="blog-meta"><span class="num">01.19</span></span><h2 class="blog-title">如果你兴趣广泛，切莫虚度未来两三年</h2><span class="blog-desc">兴趣广泛不是缺点，是还没被整理的能力</span></a>
+<div class="blog-year num">2025</div>
+<a class="blog-row" data-slug="how-to-learn-in-ai-era" data-permalink="blog/how-to-learn-in-ai-era/" href="../../blog/how-to-learn-in-ai-era/"><span class="blog-meta"><span class="num">08.27</span></span><h2 class="blog-title">AI时代如何学习？</h2><span class="blog-desc">AI 时代，学习的顺序变了</span></a>
+<a class="blog-row" data-slug="yap-island-money" data-permalink="blog/yap-island-money/" href="../../blog/yap-island-money/"><span class="blog-meta"><span class="num">04.19</span></span><h2 class="blog-title">从雅浦岛石币到银行数字：我们都是被框架操控的傀儡</h2><span class="blog-desc">从石币到数字，钱的形态在变，游戏没变</span></a>
+<a class="blog-row" data-slug="work-life-meaning" data-permalink="blog/work-life-meaning/" href="../../blog/work-life-meaning/"><span class="blog-meta"><span class="num">03.19</span></span><h2 class="blog-title">工作、生活和意义的拉扯：寻找平衡的另一种可能</h2><span class="blog-desc">工作、生活、意义，拉扯本身可能就是答案</span></a>
+<a class="blog-row" data-slug="money-mental-model" data-permalink="blog/money-mental-model/" href="../../blog/money-mental-model/"><span class="blog-meta"><span class="num">03.17</span></span><h2 class="blog-title">改变我财务人生的简单心智模型：聚焦 “重大金钱决策”</h2><span class="blog-desc">决定财务人生的不是细节，是几个大决策</span></a>
+<a class="blog-row" data-slug="money-is-not-real" data-permalink="blog/money-is-not-real/" href="../../blog/money-is-not-real/"><span class="blog-meta"><span class="num">03.16</span></span><h2 class="blog-title">金钱并不是真实存在的东西（Money is not real）</h2><span class="blog-desc">钱是一场信任游戏，别把记分牌当财富</span></a>
+<a class="blog-row" data-slug="digital-evolution" data-permalink="blog/digital-evolution/" href="../../blog/digital-evolution/"><span class="blog-meta"><span class="num">02.25</span></span><h2 class="blog-title">数字洪流中的进化论：多维能力锻造与反脆弱生存法则</h2><span class="blog-desc">信息洪流里，多维度能力才是反脆弱</span></a>
+<a class="blog-row" data-slug="slow-is-sincere" data-permalink="blog/slow-is-sincere/" href="../../blog/slow-is-sincere/"><span class="blog-meta"><span class="num">02.15</span></span><h2 class="blog-title">慢慢来是一种诚意，长文本更适合深度思考。</h2><span class="blog-desc">长文本正在死去，而深度思考需要它</span></a>
+<a class="blog-row" data-slug="zhuanshengben-truth" data-permalink="blog/zhuanshengben-truth/" href="../../blog/zhuanshengben-truth/"><span class="blog-meta"><span class="num">01.24</span></span><h2 class="blog-title">专升本的真相：是命运的门票，还是学历的陷阱？</h2><span class="blog-desc">专升本：门票还是陷阱，取决于你用它换什么</span></a>
+<div class="blog-year num">2021</div>
+<a class="blog-row" data-slug="age-30" data-permalink="blog/age-30/" href="../../blog/age-30/"><span class="blog-meta"><span class="num">02.22</span></span><h2 class="blog-title">30 岁，我的人生旅程刚开始</h2><span class="blog-desc">2021 年生日写的，时间线上大部分节点出自这里。</span></a>
+<div class="blog-year num">2020</div>
+<a class="blog-row" data-slug="ten-k-usd-society" data-permalink="blog/ten-k-usd-society/" href="../../blog/ten-k-usd-society/"><span class="blog-meta"><span class="num">02.27</span></span><h2 class="blog-title">“万元美金社会”社会的职业选择</h2><span class="blog-desc">万元美金社会来临，职业选择要换算法</span></a>
+<!-- BLOG_INDEX_END -->
+          </div>
         </div>
       </div>
     </section>
@@ -753,16 +785,16 @@
        视图 4½ · /post（博客详情，站内全文）
        每篇文章 = 一个 <template data-art>；博客列表由脚本据此生成，只维护一处。
        ====================================================================== -->
-  <div class="view" data-view="/post" id="view-post">
+  <div class="view is-active" data-view="/post" id="view-post">
 
     <section class="section post-section" aria-labelledby="post-h1">
       <div class="container">
         <div class="post-measure">
-          <a class="post-back" href="/me/#/blog">← 全部文章</a>
+          <a class="post-back" href="../../#/blog">← 全部文章</a>
           <h1 class="h1" id="post-h1">我没学过编程，是怎样用 AI 搭建一个学生资助政策查询网站的？</h1>
           <p class="post-lede" id="post-lede">从重复答疑出发，给资助同行的零基础 AI 建站实操指南</p>
-          <p class="post-meta" id="post-meta">2026.12.27</p>
-          <div class="post-body" id="post-body" data-slug="ai-student-aid-website"><p><em>从整理政策文件，到做出一个手机可以访问的网站，写给同样从事高校学生资助工作的老师。</em></p>
+          <p class="post-meta" id="post-meta">2026.12.27 · 15,470 字 · 约 39 分钟</p>
+          <nav class="article-toc" aria-label="本文目录"><details><summary>本文目录</summary><ol><li><a href="#chapter-1">一、先看看我做的这个网站</a></li><li><a href="#chapter-2">二、没有编程基础，为什么也可以做网站？</a></li><li><a href="#chapter-3">三、正式开始之前，先准备好自己的政策资料</a></li><li><a href="#chapter-4">四、最关键的一步，让 AI 在自己的电脑上做出第一个网页</a></li><li><a href="#chapter-5">五、AI 把代码给我了，我接下来怎么办？</a></li><li><a href="#chapter-6">六、网站能打开了，接下来要做什么？</a></li><li><a href="#chapter-7">七、怎样把网页做得真正好用？</a></li><li><a href="#chapter-8">八、自己电脑上能打开，怎样才能让别人也打开？</a></li><li><a href="#chapter-9">九、普通的资助老师，应该怎样选择网站发布方式？</a></li><li><a href="#chapter-10">十、怎样从一个简单的查询网页，逐渐做成我现在这个网站？</a></li><li><a href="#chapter-11">十一、网站做出来以后，后续怎样维护？</a></li><li><a href="#chapter-12">十二、方法我可以全部告诉你，为什么最后做出来的效果还可能不一样？</a></li><li><a href="#chapter-13">写在最后</a></li></ol></details></nav><div class="post-body" id="post-body" data-slug="ai-student-aid-website"><p><em>从整理政策文件，到做出一个手机可以访问的网站，写给同样从事高校学生资助工作的老师。</em></p>
     <p>我做这个网站的初衷，其实非常简单。</p>
     <p>资助政策明明都是公开的，为什么大家还是要反复来问我？</p>
     <p>很多时候，来咨询的人问的问题其实大同小异。</p>
@@ -779,10 +811,10 @@
     <p><strong>我从来没有学过编程，也没有独立编写程序的能力。这个网站是我借助 AI 编程助手搭建起来的。</strong></p>
     <p>今天，我准备把这件事情尽可能讲得详细一点。即使你以前没有使用过 AI 编程助手，也不了解网站是怎样运行的，都可以跟着下面的步骤尝试。</p>
     <hr>
-    <h2>一、先看看我做的这个网站</h2>
+    <h2 id="chapter-1">一、先看看我做的这个网站</h2>
     <p>如果你已经打开过我的资助政策网站，应该能够看到里面有不少内容。</p>
     <p>目前，主要包括以下几个部分。</p>
-    <table data-cols="2">
+    <table tabindex="0" data-cols="2">
       <thead>
         <tr><th scope="col">网站内容</th><th scope="col">主要用途</th></tr>
       </thead>
@@ -806,7 +838,7 @@
     <p>因为网页可以通过浏览器直接打开，不需要安装专门的软件，也不用一开始就考虑应用打包、手机系统适配等问题。</p>
     <p>等这个网页真正能够解决工作中的问题以后，再考虑增加其他功能。</p>
     <hr>
-    <h2>二、没有编程基础，为什么也可以做网站？</h2>
+    <h2 id="chapter-2">二、没有编程基础，为什么也可以做网站？</h2>
     <p>在正式操作之前，我们先弄明白几个简单的概念。</p>
     <h3>1. 什么是 AI 编程助手？</h3>
     <p>很多人平时使用 AI，主要是让它写通知、修改材料、总结文件或者回答问题。</p>
@@ -832,7 +864,7 @@
     <p>我们先在自己的电脑上把网页做出来。</p>
     <p>等网页能够正常使用，政策内容也经过核对以后，再考虑怎样让其他人访问。</p>
     <hr>
-    <h2>三、正式开始之前，先准备好自己的政策资料</h2>
+    <h2 id="chapter-3">三、正式开始之前，先准备好自己的政策资料</h2>
     <p>很多人第一次接触 AI 编程助手，就迫不及待地输入一句话。</p>
     <blockquote><p>帮我制作一个大学生资助政策查询网站，要求美观、实用、功能完善。</p></blockquote>
     <p>这样做，AI 也可能给你生成一个看起来不错的网站。</p>
@@ -847,7 +879,7 @@
     <p>把这个文件夹命名为：</p>
     <p><strong>学生资助政策查询网站</strong></p>
     <p>打开这个文件夹，在里面再新建三个文件夹。</p>
-    <pre><code>学生资助政策查询网站
+    <pre tabindex="0"><code>学生资助政策查询网站
 ├── 01-政策原文
 ├── 02-网站文件
 └── 03-历史备份</code></pre>
@@ -879,7 +911,7 @@
     <p>如果某份工作文件同时包含公开政策和学生个人信息，应当先整理出允许公开、已经脱敏的政策部分。</p>
     <p>我们现在要解决的是政策查询问题，完全可以在不接触真实学生个人数据的情况下完成。</p>
     <hr>
-    <h2>四、最关键的一步，让 AI 在自己的电脑上做出第一个网页</h2>
+    <h2 id="chapter-4">四、最关键的一步，让 AI 在自己的电脑上做出第一个网页</h2>
     <p>前面的准备工作完成以后，就可以正式开始了。</p>
     <p>打开你使用的 AI 编程助手，新建一个对话或者一个项目。</p>
     <p>如果它支持上传文件，可以把刚才准备好的公开政策资料上传给它。</p>
@@ -890,7 +922,7 @@
     <p>所谓提示词，简单理解就是你交代给 AI 的工作要求。</p>
     <p>大家可以直接复制下面的内容，修改学校名称，提供自己的政策资料，然后发送给 AI 编程助手。</p>
     <h3>【提示词一】制作一个可以在自己电脑上运行的资助政策查询网站</h3>
-    <pre><code>我是一名高校学生资助工作人员，没有编程基础，
+    <pre tabindex="0"><code>我是一名高校学生资助工作人员，没有编程基础，
 也没有网站开发经验。
 
 现在希望借助你的编程能力，
@@ -1066,7 +1098,7 @@
     <p>这些要求都可以用中文表达。</p>
     <p>你完全可以根据自己的实际需要，在这段提示词的基础上继续增加或者删减内容。</p>
     <hr>
-    <h2>五、AI 把代码给我了，我接下来怎么办？</h2>
+    <h2 id="chapter-5">五、AI 把代码给我了，我接下来怎么办？</h2>
     <p>这可能是很多初次尝试的老师最容易卡住的地方。</p>
     <p>不同的 AI 编程助手，完成任务以后提供的结果可能有所不同。</p>
     <h3>第一种情况，AI 直接给了你一个网页文件</h3>
@@ -1078,7 +1110,7 @@
     <h3>第二种情况，AI 给了你一大段看不懂的代码</h3>
     <p>这种情况也很常见。</p>
     <p>你可能看到一大段类似下面的内容。</p>
-    <pre><code>&lt;!DOCTYPE html&gt;
+    <pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="zh-CN"&gt;
 &lt;head&gt;
     &lt;meta charset="UTF-8"&gt;
@@ -1102,7 +1134,7 @@
     <p>点击记事本上方的“文件”，选择“另存为”。</p>
     <p>保存位置选择刚才建立的“02-网站文件”文件夹。</p>
     <p>在保存窗口中，注意下面三个选项。</p>
-    <table data-cols="2">
+    <table tabindex="0" data-cols="2">
       <thead>
         <tr><th scope="col">选项</th><th scope="col">应该填写或选择的内容</th></tr>
       </thead>
@@ -1130,7 +1162,7 @@
     <p>有些 AI 编程助手可能会按照专业网站项目的方式进行开发，生成很多文件和文件夹，还要求你安装运行环境、输入命令或者启动服务。</p>
     <p>这些做法在专业开发中很常见，但对于刚刚开始尝试的老师来说，操作难度会明显增加。</p>
     <p>这时候，可以直接告诉它：</p>
-    <pre><code>我没有编程基础，目前只希望体验和测试第一版网页。
+    <pre tabindex="0"><code>我没有编程基础，目前只希望体验和测试第一版网页。
 
 请将现有功能简化成一个可以直接双击打开的
 独立 index.html 文件。
@@ -1148,7 +1180,7 @@
     <p>简单来说，单个网页文件可以把文字、数据和程序都装在一起，浏览器直接读取就能工作。功能复杂以后，有的网站需要从其他文件读取数据，或者需要专门的程序在后台处理请求，这时就可能需要本地服务或者服务器。</p>
     <p>第一次做，先选择前一种方式就够了。</p>
     <hr>
-    <h2>六、网站能打开了，接下来要做什么？</h2>
+    <h2 id="chapter-6">六、网站能打开了，接下来要做什么？</h2>
     <p>网页打开以后，很多人第一反应可能是看看颜色好不好看，字体合不合适，页面够不够漂亮。</p>
     <p>这些当然可以慢慢调整。</p>
     <p>但对于学生资助工作，我建议大家首先检查政策内容。</p>
@@ -1167,7 +1199,7 @@
     <p>但学生未必能够判断。</p>
     <p>所以，网站生成以后，我建议大家继续向 AI 编程助手提出第二个要求。</p>
     <h3>【提示词二】让 AI 专门核对政策内容</h3>
-    <pre><code>请暂停网页美化和功能扩展。
+    <pre tabindex="0"><code>请暂停网页美化和功能扩展。
 
 现在请逐项核对已经生成的网站内容，
 以及我之前提供的原始政策文件。
@@ -1198,7 +1230,7 @@
     <p>拿到核对表以后，自己再对照政策原文认真检查。</p>
     <p>这里要特别提醒大家，AI 帮助我们检查 AI 生成的内容，依然有可能漏掉问题。</p>
     <p><strong>涉及政策口径的最终判断，必须由熟悉业务的人来完成。</strong></p>
-    <h2>七、怎样把网页做得真正好用？</h2>
+    <h2 id="chapter-7">七、怎样把网页做得真正好用？</h2>
     <p>大家可以看看我网站里的政策详情页面。</p>
     <p>一份很长的政策文件，经过整理以后，可以按照不同的内容分区展示。</p>
     <p>学生打开以后，可以分别查看自己关心的申请条件、资助标准、办理时间、申请材料和办理流程。</p>
@@ -1212,7 +1244,7 @@
     <p>但学生未必知道这些政策的正式名称，更不知道应该查阅哪一份文件。</p>
     <p>所以，网页除了能够搜索正式政策名称，还应该考虑学生平时会怎样表达自己的需求。</p>
     <p>下面这张表，就是可以参考的一种整理方法。</p>
-    <table data-cols="2">
+    <table tabindex="0" data-cols="2">
       <thead>
         <tr><th scope="col">正式政策项目</th><th scope="col">可以考虑增加的搜索关键词</th></tr>
       </thead>
@@ -1228,7 +1260,7 @@
     <p>例如，学生搜索“低保”，网页可以引导他查看可能相关的资助政策，但不能直接告诉他一定能够获得某项资助。</p>
     <p>这个区别非常重要。</p>
     <h3>【提示词三】完善搜索功能和手机使用体验</h3>
-    <pre><code>请从学生和辅导员实际使用网站的角度，
+    <pre tabindex="0"><code>请从学生和辅导员实际使用网站的角度，
 检查现有学生资助政策查询网页。
 
 请为每一项政策整理：
@@ -1269,7 +1301,7 @@
     <p>可以直接告诉 AI 编程助手你使用的浏览器，让它一步一步指导你怎样模拟手机访问。</p>
     <p>电脑模拟只能帮助我们提前发现部分问题。正式上线以后，仍然要拿真实手机进行测试。</p>
     <h3>我建议大家使用下面这张验收表</h3>
-    <table data-cols="2">
+    <table tabindex="0" data-cols="2">
       <thead>
         <tr><th scope="col">检查项目</th><th scope="col">怎样才算通过</th></tr>
       </thead>
@@ -1291,7 +1323,7 @@
     <p>看看他能不能自己找到答案，在哪一步停了下来，哪个地方看不懂。</p>
     <p>这些反馈，往往比单纯问一句“这个网站好不好看”更有价值。</p>
     <hr>
-    <h2>八、自己电脑上能打开，怎样才能让别人也打开？</h2>
+    <h2 id="chapter-8">八、自己电脑上能打开，怎样才能让别人也打开？</h2>
     <p>走到这一步，你已经完成了一个可以在自己电脑上运行的网站。</p>
     <p>但如果你把电脑浏览器地址栏里显示的地址复制给别人，对方很可能打不开。</p>
     <p>因为你此时看到的地址，可能是类似这样的形式。</p>
@@ -1320,7 +1352,7 @@
     <p>HTTPS 可以对浏览器和网站之间传输的内容进行加密，并帮助浏览器验证访问的网站身份。</p>
     <p>对于公开提供查询服务的网站，应当配置好 HTTPS，避免访问者打开网页时出现证书安全警告。</p>
     <hr>
-    <h2>九、普通的资助老师，应该怎样选择网站发布方式？</h2>
+    <h2 id="chapter-9">九、普通的资助老师，应该怎样选择网站发布方式？</h2>
     <p>如果你已经完成了本地网页的制作和测试，我建议优先考虑下面两种方式。</p>
     <h3>方式一，使用学校已有的网站资源</h3>
     <p>这一种方式，我建议大家首先了解。</p>
@@ -1372,7 +1404,7 @@
     <p>分别使用校园网络和移动网络进行测试，检查网站是否能够正常访问，搜索功能是否正常，单项政策链接是否可以直接转发。</p>
     <p>如果你对这些操作不熟悉，依然可以请 AI 编程助手提供帮助。</p>
     <h3>【提示词四】让 AI 一步一步指导自己完成网站上线</h3>
-    <pre><code>我是一名高校学生资助工作人员，没有网站部署经验。
+    <pre tabindex="0"><code>我是一名高校学生资助工作人员，没有网站部署经验。
 
 目前已经制作完成一个学生资助政策查询网站，
 网站文件为 index.html，可以在自己电脑上正常打开，
@@ -1417,7 +1449,7 @@
     <p>刚开始操作时，不需要迫使自己一次性弄懂所有计算机专业知识。</p>
     <p>先理解自己正在做什么，每完成一步，就确认一步的结果。</p>
     <hr>
-    <h2>十、怎样从一个简单的查询网页，逐渐做成我现在这个网站？</h2>
+    <h2 id="chapter-10">十、怎样从一个简单的查询网页，逐渐做成我现在这个网站？</h2>
     <p>如果前面的工作已经完成，你就拥有了一个能够在线访问的资助政策查询网站。</p>
     <p>接下来，我们再回头看看我的网站。</p>
     <p>你会发现，其他功能也可以根据实际工作需要，一项一项地增加。</p>
@@ -1441,7 +1473,7 @@
     <p>学校资助中心还要考虑后续审核、系统管理和其他工作。</p>
     <p>同一项政策，不同岗位需要掌握的内容存在差异。</p>
     <p>如果你也想整理自己学校的业务全景，可以先建立这样一张表格。</p>
-    <table data-cols="5">
+    <table tabindex="0" data-cols="5">
       <thead>
         <tr><th scope="col">工作事项</th><th scope="col">涉及角色</th><th scope="col">需要完成的工作</th><th scope="col">形成的材料</th><th scope="col">下一环节</th></tr>
       </thead>
@@ -1461,7 +1493,7 @@
     <p>如果想制作类似的功能，可以先整理一张表格。</p>
     <p>每一行填写月份、工作事项、涉及人员、准备材料、关联政策和需要关注的通知。</p>
     <p>然后，向 AI 编程助手提出这样的要求。</p>
-    <pre><code>请根据我提供的全年学生资助工作安排表，
+    <pre tabindex="0"><code>请根据我提供的全年学生资助工作安排表，
 制作一个按12个月展示的工作日程页面。
 
 每个月展示主要工作事项、涉及人员、
@@ -1499,7 +1531,7 @@
     <p>这些功能都可以作为网站后续扩展的方向。</p>
     <p>刚开始做的时候，完全可以暂时放在一边。</p>
     <hr>
-    <h2>十一、网站做出来以后，后续怎样维护？</h2>
+    <h2 id="chapter-11">十一、网站做出来以后，后续怎样维护？</h2>
     <p>学生资助政策会调整，办理要求会变化，原来的文件链接也可能失效。</p>
     <p>网站做出来以后，如果长期不更新，里面的政策过时了，反而可能给工作带来新的麻烦。</p>
     <p>所以，我建议大家从一开始就考虑网站维护的问题。</p>
@@ -1516,7 +1548,7 @@
     </ol>
     <p>这里同样给大家一段可以直接使用的提示词。</p>
     <h3>【提示词五】更新网站中的资助政策</h3>
-    <pre><code>我现在提供一份新的学生资助政策文件，
+    <pre tabindex="0"><code>我现在提供一份新的学生资助政策文件，
 以及目前正在使用的网站政策资料。
 
 请先比较新旧文件的差异，
@@ -1553,7 +1585,7 @@
     <p>有条件的话，可以保留一个公开的纠错反馈渠道。</p>
     <p>对于一个长期使用的学生资助政策查询网站，我认为，持续提供准确、清楚、可信的内容，比不断增加新功能更加重要。</p>
     <hr>
-    <h2>十二、方法我可以全部告诉你，为什么最后做出来的效果还可能不一样？</h2>
+    <h2 id="chapter-12">十二、方法我可以全部告诉你，为什么最后做出来的效果还可能不一样？</h2>
     <p>写到这里，还有一件事情，我想和大家交流一下。</p>
     <p>我愿意把网站的制作方法、内容组织方式、功能设计思路、提示词和验收方法全部分享出来。</p>
     <p>用一句通俗的话讲，就是把牌明着打。</p>
@@ -1572,7 +1604,7 @@
     <p>我们也知道，一项功能到底有没有解决实际工作中的问题。</p>
     <p><strong>这些能力，恰恰决定了我们能够在多大程度上用好 AI。</strong></p>
     <hr>
-    <h2>写在最后</h2>
+    <h2 id="chapter-13">写在最后</h2>
     <p>回到我最初做这个网站的原因。</p>
     <p>政策已经公开了，但大家依然需要反复来问我。大量时间和精力，消耗在了一遍又一遍的人工沟通中。</p>
     <p>现在，网站已经在学校实际使用，也收到了学生的良好反馈。很多以前需要专门解释的事情，我把链接发过去，对方自己打开看看，就能够找到需要的内容。</p>
@@ -1589,12 +1621,12 @@
     <p>当下一个人来问你同样的问题时，你把链接发给他。</p>
     <p>他打开以后，看懂了，也知道接下来应该怎么办。</p>
     <p><strong>到这一步，你亲手搭建的第一个学生资助政策查询网站，就已经有了存在的价值。</strong></p></div>
-          <div class="post-more" id="post-more" hidden>
+          <div class="post-more" id="post-more">
             <p class="post-more-head">继续读</p>
-            <ol class="post-more-list" id="post-more-list"></ol>
+            <ol class="post-more-list" id="post-more-list"><li><a class="post-more-link" href="../../blog/ai-cannot-judge/"><span class="post-more-title">AI 能给你答案，给不了你判断</span><span class="post-more-date num">2026.11</span></a></li><li><a class="post-more-link" href="../../blog/three-hours-interview/"><span class="post-more-title">花三小时看了一场访谈</span><span class="post-more-date num">2026.07</span></a></li></ol>
           </div>
           <div class="post-foot">
-            <a href="/me/#/blog">← 全部文章</a>
+            <a href="../../#/blog">← 全部文章</a>
             <span id="post-foot-note">2026.12.27</span>
           </div>
         </div>
@@ -1611,7 +1643,7 @@
   <div class="view" data-view="/tips" id="view-tips">
     <section class="section" aria-labelledby="tips-h1">
       <div class="container">
-        <a class="post-back tips-back" href="/me/">← 回首页</a>
+        <a class="post-back tips-back" href="../../">← 回首页</a>
         <h1 class="h1" id="tips-h1">班级小贴士</h1>
         <p class="tips-lead">给学生留的一页。平时问得最多的是请假，把流程和模板放在这儿，照着填就行。</p>
 
@@ -1654,7 +1686,7 @@
      tools/build_articles.py 生成独立页与 sitemap；首页脚本按需异步加载，不内联。
      正文允许的标签：p / h2 / h3 / blockquote / ul / ol / li / hr / strong / em / a /
      table / thead / tbody / tr / th / td / code。 -->
-<div id="articles" hidden></div>
+
 
 <footer class="site-footer">
   <div class="container">
@@ -1673,7 +1705,7 @@
     <!-- 2026-11-15 站长选定的收尾文字，出自他自己 2021-02 的《30 岁，我的人生旅程刚开始》末段。
          逐句摘自原文，只统一了简繁、去掉省略号，没有改写；完整那段在 #/blog/age-30 里。 -->
     <p class="foot-creed">不管愿不愿意接受，在亿万年之后，属于人类文明的一切痕迹都将被抹去。我们主观意识下的车与房，其实根本没有意义与价值；我们拼尽全力赚取的金钱，在脱离了人类社会体系后，也不过就是一张张纸。你唯一能带走的，是你的精神与信仰。</p>
-    <p class="foot-creed-link"><a class="link" href="/me/blog/age-30/">全文 <span class="arrow" aria-hidden="true">↗</span></a></p>
+    <p class="foot-creed-link"><a class="link" href="../../blog/age-30/">全文 <span class="arrow" aria-hidden="true">↗</span></a></p>
     <p class="foot-copyright">© 2026 Chew Teck Wai · 保留所有权利 · <a class="link link--accent" href="https://aot528800-hash.github.io/" target="_blank" rel="noopener">资助政策查询</a> · <a class="link" href="https://github.com/aot528800-hash/me/blob/main/LICENSE" target="_blank" rel="noopener">使用条款</a></p>
   </div>
 </footer>
@@ -1694,7 +1726,7 @@
   <p class="lightbox-cap" id="lightbox-cap"></p>
 </div>
 
-<script src="/me/assets/site.js?v=4a065d15"></script>
+<script src="../../assets/site.js?v=479bdfee"></script>
 
 
 

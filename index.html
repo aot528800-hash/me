@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#121820" media="(prefers-color-scheme:dark)">
 <title>Chew Teck Wai</title>
 <meta name="description" content="踢球二十多年，毕业进银行干了五年后辞职，去高校做辅导员，写公众号，2022 年 9 月起做学生资助。">
-<link rel="icon" href="/me/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
 <!-- B2 首页 OG / Twitter / canonical 一套。静态写死，不靠 JS（微信爬虫不执行 JS）
      地址用的是 DEPLOY.md 方案 A 的落地地址（仓库 me）。**哪天买了自己的域名，只改这三行**
@@ -34,9 +34,8 @@
 {"@context":"https://schema.org","@type":"Person","name":"Chew Teck Wai","jobTitle":"学生资助管理","affiliation":{"@type":"CollegeOrUniversity","name":"重庆工程职业技术大学"}}
 </script>
 
-<!-- JS 门控第一层：必须在 CSS 之前加上 js 类，禁用 JS 时正文 100% 可读（PRD S2） -->
-<script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="assets/site.css?v=0c902d85">
+<!-- 路由初始化成功后由 site.js 启用视图切换；脚本失败时保持静态内容可读。 -->
+<link rel="stylesheet" href="assets/site.css?v=5ae908aa">
 </head>
 <body>
 <a class="skip-link" href="#main">跳到正文</a>
@@ -56,12 +55,12 @@
         <a href="#/football">足球</a>
         <a href="#/blog">博客</a>
       </nav>
-      <a class="btn btn--blue header-cta" href="#/" data-contact>联系我</a>
+      <a class="btn btn--blue header-cta" href="#/contact" data-contact>联系我</a>
     </div>
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 
   <!-- ======================================================================
        视图 1 · 首页（PRD v1.2 附录 A.2，4 个区块）
@@ -743,8 +742,41 @@
       <div class="container">
         <div class="blog-wrap">
           <h1 class="h1" id="blog-h1">博客</h1>
-          <p class="blog-count num" id="blog-count"></p>
-          <div class="blog-list"></div>
+          <p class="blog-count num" id="blog-count">26 篇 · 2020 – 2026</p>
+          <div class="blog-list">
+<!-- BLOG_INDEX_START -->
+<div class="blog-year num">2026</div>
+<a class="blog-row" data-slug="ai-student-aid-website" data-permalink="blog/ai-student-aid-website/" href="blog/ai-student-aid-website/"><span class="blog-meta"><span class="num">12.27</span></span><h2 class="blog-title">我没学过编程，是怎样用 AI 搭建一个学生资助政策查询网站的？</h2><span class="blog-desc">从重复答疑出发，给资助同行的零基础 AI 建站实操指南</span></a>
+<a class="blog-row" data-slug="typewords" data-permalink="blog/typewords/" href="blog/typewords/"><span class="blog-meta"><span class="num">11.15</span></span><h2 class="blog-title">白嫖了一个 1.1 万星的开源背单词工具，网页直接用，不用下载</h2><span class="blog-desc">免费、不注册、50 多套词库；我装过本地版，有三个坑。</span></a>
+<a class="blog-row" data-slug="why-not-buy-house" data-permalink="blog/why-not-buy-house/" href="blog/why-not-buy-house/"><span class="blog-meta"><span class="num">11.15</span></span><h2 class="blog-title">我为什么不建议现在就买房</h2><span class="blog-desc">把一套房子 30 年要付出去的钱摆成两行，再谈要不要买。</span></a>
+<a class="blog-row" data-slug="cost-you-cannot-see" data-permalink="blog/cost-you-cannot-see/" href="blog/cost-you-cannot-see/"><span class="blog-meta"><span class="num">11.12</span></span><h2 class="blog-title">投资里最贵的那笔钱，账上看不见</h2><span class="blog-desc">0.2% 和 1.5% 只差 1.3 个点，30 年后差 221 万。</span></a>
+<a class="blog-row" data-slug="ai-cannot-judge" data-permalink="blog/ai-cannot-judge/" href="blog/ai-cannot-judge/"><span class="blog-meta"><span class="num">11.08</span></span><h2 class="blog-title">AI 能给你答案，给不了你判断</h2><span class="blog-desc">它写的比你好，但前提对不对，只有你知道。</span></a>
+<a class="blog-row" data-slug="three-hours-interview" data-permalink="blog/three-hours-interview/" href="blog/three-hours-interview/"><span class="blog-meta"><span class="num">07.16</span></span><h2 class="blog-title">花三小时看了一场访谈</h2><span class="blog-desc">马斯克和彼得·迪亚曼迪斯那场对谈，我分两天看完，有一段倒回去听了三遍。</span></a>
+<a class="blog-row" data-slug="deep-reading-method" data-permalink="blog/deep-reading-method/" href="blog/deep-reading-method/"><span class="blog-meta"><span class="num">07.15</span></span><h2 class="blog-title">一套可以反复复用的深度读书方法：读完一本书，真正解决一个难题</h2><span class="blog-desc">读书方法：读完整本、解决一个真问题，而不是打卡</span></a>
+<a class="blog-row" data-slug="socratopia" data-permalink="blog/socratopia/" href="blog/socratopia/"><span class="blog-meta"><span class="num">07.14</span></span><h2 class="blog-title">Socratopia：一个不给答案的 AI 学习工具</h2><span class="blog-desc">一个不给答案的 AI 学习工具，逼你自己想</span></a>
+<a class="blog-row" data-slug="learn-by-doing" data-permalink="blog/learn-by-doing/" href="blog/learn-by-doing/"><span class="blog-meta"><span class="num">07.13</span></span><h2 class="blog-title">有一种学习方法我用了六年才知道它不算学习</h2><span class="blog-desc">在银行学的那些，辞职以后基本用不上。后来换了个学法。</span></a>
+<a class="blog-row" data-slug="middle-age-bitterness" data-permalink="blog/middle-age-bitterness/" href="blog/middle-age-bitterness/"><span class="blog-meta"><span class="num">05.09</span></span><h2 class="blog-title">中年人的戾气，不是性格问题，是商业模式问题</h2><span class="blog-desc">戾气不是性格，是处境；没人为你的情绪买单</span></a>
+<a class="blog-row" data-slug="involution-trap" data-permalink="blog/involution-trap/" href="blog/involution-trap/"><span class="blog-meta"><span class="num">04.06</span></span><h2 class="blog-title">内卷：达尔文的恶魔陷阱</h2><span class="blog-desc">内卷不是努力，是达尔的磨盘</span></a>
+<a class="blog-row" data-slug="shackles-of-meaning" data-permalink="blog/shackles-of-meaning/" href="blog/shackles-of-meaning/"><span class="blog-meta"><span class="num">04.05</span></span><h2 class="blog-title">意义的枷锁：“普通”为何成了这个时代的奢侈品？</h2><span class="blog-desc">普通人的「意义」，在哪个时代都不便宜</span></a>
+<a class="blog-row" data-slug="shedding-shell" data-permalink="blog/shedding-shell/" href="blog/shedding-shell/"><span class="blog-meta"><span class="num">04.05</span></span><h2 class="blog-title">脱壳时刻：AI迫使我们告别技能身份，回归“你是谁”</h2><span class="blog-desc">AI 拿走技能后，剩下的那个你才是你</span></a>
+<a class="blog-row" data-slug="own-your-brain" data-permalink="blog/own-your-brain/" href="blog/own-your-brain/"><span class="blog-meta"><span class="num">03.13</span></span><h2 class="blog-title">从租用大脑到拥有大脑</h2><span class="blog-desc">在自己硬盘上跑模型之后，我重新理解「拥有」和「租用」这两个词。</span></a>
+<a class="blog-row" data-slug="no-pre-made-knowledge" data-permalink="blog/no-pre-made-knowledge/" href="blog/no-pre-made-knowledge/"><span class="blog-meta"><span class="num">02.27</span></span><h2 class="blog-title">别吃知识的预制菜</h2><span class="blog-desc">把一本书压成三条要点，是一种很隐蔽的偷懒。</span></a>
+<a class="blog-row" data-slug="broad-interests" data-permalink="blog/broad-interests/" href="blog/broad-interests/"><span class="blog-meta"><span class="num">01.19</span></span><h2 class="blog-title">如果你兴趣广泛，切莫虚度未来两三年</h2><span class="blog-desc">兴趣广泛不是缺点，是还没被整理的能力</span></a>
+<div class="blog-year num">2025</div>
+<a class="blog-row" data-slug="how-to-learn-in-ai-era" data-permalink="blog/how-to-learn-in-ai-era/" href="blog/how-to-learn-in-ai-era/"><span class="blog-meta"><span class="num">08.27</span></span><h2 class="blog-title">AI时代如何学习？</h2><span class="blog-desc">AI 时代，学习的顺序变了</span></a>
+<a class="blog-row" data-slug="yap-island-money" data-permalink="blog/yap-island-money/" href="blog/yap-island-money/"><span class="blog-meta"><span class="num">04.19</span></span><h2 class="blog-title">从雅浦岛石币到银行数字：我们都是被框架操控的傀儡</h2><span class="blog-desc">从石币到数字，钱的形态在变，游戏没变</span></a>
+<a class="blog-row" data-slug="work-life-meaning" data-permalink="blog/work-life-meaning/" href="blog/work-life-meaning/"><span class="blog-meta"><span class="num">03.19</span></span><h2 class="blog-title">工作、生活和意义的拉扯：寻找平衡的另一种可能</h2><span class="blog-desc">工作、生活、意义，拉扯本身可能就是答案</span></a>
+<a class="blog-row" data-slug="money-mental-model" data-permalink="blog/money-mental-model/" href="blog/money-mental-model/"><span class="blog-meta"><span class="num">03.17</span></span><h2 class="blog-title">改变我财务人生的简单心智模型：聚焦 “重大金钱决策”</h2><span class="blog-desc">决定财务人生的不是细节，是几个大决策</span></a>
+<a class="blog-row" data-slug="money-is-not-real" data-permalink="blog/money-is-not-real/" href="blog/money-is-not-real/"><span class="blog-meta"><span class="num">03.16</span></span><h2 class="blog-title">金钱并不是真实存在的东西（Money is not real）</h2><span class="blog-desc">钱是一场信任游戏，别把记分牌当财富</span></a>
+<a class="blog-row" data-slug="digital-evolution" data-permalink="blog/digital-evolution/" href="blog/digital-evolution/"><span class="blog-meta"><span class="num">02.25</span></span><h2 class="blog-title">数字洪流中的进化论：多维能力锻造与反脆弱生存法则</h2><span class="blog-desc">信息洪流里，多维度能力才是反脆弱</span></a>
+<a class="blog-row" data-slug="slow-is-sincere" data-permalink="blog/slow-is-sincere/" href="blog/slow-is-sincere/"><span class="blog-meta"><span class="num">02.15</span></span><h2 class="blog-title">慢慢来是一种诚意，长文本更适合深度思考。</h2><span class="blog-desc">长文本正在死去，而深度思考需要它</span></a>
+<a class="blog-row" data-slug="zhuanshengben-truth" data-permalink="blog/zhuanshengben-truth/" href="blog/zhuanshengben-truth/"><span class="blog-meta"><span class="num">01.24</span></span><h2 class="blog-title">专升本的真相：是命运的门票，还是学历的陷阱？</h2><span class="blog-desc">专升本：门票还是陷阱，取决于你用它换什么</span></a>
+<div class="blog-year num">2021</div>
+<a class="blog-row" data-slug="age-30" data-permalink="blog/age-30/" href="blog/age-30/"><span class="blog-meta"><span class="num">02.22</span></span><h2 class="blog-title">30 岁，我的人生旅程刚开始</h2><span class="blog-desc">2021 年生日写的，时间线上大部分节点出自这里。</span></a>
+<div class="blog-year num">2020</div>
+<a class="blog-row" data-slug="ten-k-usd-society" data-permalink="blog/ten-k-usd-society/" href="blog/ten-k-usd-society/"><span class="blog-meta"><span class="num">02.27</span></span><h2 class="blog-title">“万元美金社会”社会的职业选择</h2><span class="blog-desc">万元美金社会来临，职业选择要换算法</span></a>
+<!-- BLOG_INDEX_END -->
+          </div>
         </div>
       </div>
     </section>
@@ -830,7 +862,7 @@
      tools/build_articles.py 生成独立页与 sitemap；首页脚本按需异步加载，不内联。
      正文允许的标签：p / h2 / h3 / blockquote / ul / ol / li / hr / strong / em / a /
      table / thead / tbody / tr / th / td / code。 -->
-<div id="articles" hidden></div>
+
 
 <footer class="site-footer">
   <div class="container">
@@ -849,7 +881,7 @@
     <!-- 2026-11-15 站长选定的收尾文字，出自他自己 2021-02 的《30 岁，我的人生旅程刚开始》末段。
          逐句摘自原文，只统一了简繁、去掉省略号，没有改写；完整那段在 #/blog/age-30 里。 -->
     <p class="foot-creed">不管愿不愿意接受，在亿万年之后，属于人类文明的一切痕迹都将被抹去。我们主观意识下的车与房，其实根本没有意义与价值；我们拼尽全力赚取的金钱，在脱离了人类社会体系后，也不过就是一张张纸。你唯一能带走的，是你的精神与信仰。</p>
-    <p class="foot-creed-link"><a class="link" href="/me/blog/age-30/">全文 <span class="arrow" aria-hidden="true">↗</span></a></p>
+    <p class="foot-creed-link"><a class="link" href="blog/age-30/">全文 <span class="arrow" aria-hidden="true">↗</span></a></p>
     <p class="foot-copyright">© 2026 Chew Teck Wai · 保留所有权利 · <a class="link link--accent" href="https://aot528800-hash.github.io/" target="_blank" rel="noopener">资助政策查询</a> · <a class="link" href="https://github.com/aot528800-hash/me/blob/main/LICENSE" target="_blank" rel="noopener">使用条款</a></p>
   </div>
 </footer>
@@ -870,7 +902,7 @@
   <p class="lightbox-cap" id="lightbox-cap"></p>
 </div>
 
-<script src="assets/site.js?v=4a065d15"></script>
+<script src="assets/site.js?v=479bdfee"></script>
 
 
 

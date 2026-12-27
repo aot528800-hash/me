@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#121820" media="(prefers-color-scheme:dark)">
 <title>从雅浦岛石币到银行数字：我们都是被框架操控的傀儡 — Chew Teck Wai</title>
 <meta name="description" content="从石币到数字，钱的形态在变，游戏没变">
-<link rel="icon" href="/me/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 
 <!-- B2 首页 OG / Twitter / canonical 一套。静态写死，不靠 JS（微信爬虫不执行 JS）
      地址用的是 DEPLOY.md 方案 A 的落地地址（仓库 me）。**哪天买了自己的域名，只改这三行**
@@ -32,9 +32,8 @@
 <!-- B1 结构化数据：只放已授权事实，域名未定不写 url -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "从雅浦岛石币到银行数字：我们都是被框架操控的傀儡", "description": "从石币到数字，钱的形态在变，游戏没变", "datePublished": "2025-04-19", "author": {"@type": "Person", "name": "Chew Teck Wai"}}</script>
 
-<!-- JS 门控第一层：必须在 CSS 之前加上 js 类，禁用 JS 时正文 100% 可读（PRD S2） -->
-<script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="/me/assets/site.css?v=0c902d85">
+<!-- 路由初始化成功后由 site.js 启用视图切换；脚本失败时保持静态内容可读。 -->
+<link rel="stylesheet" href="../../assets/site.css?v=5ae908aa">
 </head>
 <body>
 <a class="skip-link" href="#main">跳到正文</a>
@@ -47,24 +46,24 @@
 <!-- B-0 全站公共 Header：静态不吸顶，右侧导航 3 项 -->
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/me/" lang="en">Chew Teck Wai</a>
+    <a class="brand" href="../../" lang="en">Chew Teck Wai</a>
     <div class="header-nav-wrap">
       <nav class="site-nav" aria-label="主导航">
-        <a href="/me/#/story">时间线</a>
-        <a href="/me/#/football">足球</a>
-        <a href="/me/#/blog">博客</a>
+        <a href="../../#/story">时间线</a>
+        <a href="../../#/football">足球</a>
+        <a href="../../#/blog">博客</a>
       </nav>
-      <a class="btn btn--blue header-cta" href="/me/" data-contact>联系我</a>
+      <a class="btn btn--blue header-cta" href="../../#/contact" data-contact>联系我</a>
     </div>
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 
   <!-- ======================================================================
        视图 1 · 首页（PRD v1.2 附录 A.2，4 个区块）
        ====================================================================== -->
-  <div class="view is-active" data-view="/" id="view-home">
+  <div class="view" data-view="/" id="view-home">
 
     <!-- 区块 ① Hero：PRD M1 / 内容清单 A-① / 设计规范 B-2 -->
     <section class="section" aria-labelledby="hero-name">
@@ -75,9 +74,9 @@
             <div class="hero-text">
               <p class="hero-big">踢球二十多年<br>毕业进银行，干了五年，辞职<br>去高校做辅导员，写公众号<br><em>2022 年 9 月起做学生资助</em></p>
               <p class="btn-row">
-                <a class="btn btn--ink" href="/me/#/story">时间线</a>
-                <a class="btn btn--blue" href="/me/#/football">足球记录</a>
-                <a class="btn btn--ghost" href="/me/#/blog">博客</a>
+                <a class="btn btn--ink" href="../../#/story">时间线</a>
+                <a class="btn btn--blue" href="../../#/football">足球记录</a>
+                <a class="btn btn--ghost" href="../../#/blog">博客</a>
               </p>
             </div>
             <div class="hero-media">
@@ -87,7 +86,7 @@
                    46KB 的 WebP，比原来 53KB 的 256px PNG 还小，却清晰一倍。
                    没用 AVIF：36KB 更小，但 GitHub Pages 的 .avif MIME 无法在本机验证，
                    <source> 加载失败不会回落到 <img>，赌不起。 -->
-              <img src="/me/assets/avatar-640.webp" alt="Chew Teck Wai 的线稿肖像" width="640" height="640" decoding="async" fetchpriority="high">
+              <img src="../../assets/avatar-640.webp" alt="Chew Teck Wai 的线稿肖像" width="640" height="640" decoding="async" fetchpriority="high">
               </div>
             </div>
           </div>
@@ -133,7 +132,7 @@
             <p class="tl-org">华东交通大学 <span class="tl-place">· 教育学硕士，和工作同期读的</span></p>
           </li>
         </ol>
-        <p class="turn-more"><a class="link" href="/me/#/story">完整时间线 <span class="arrow" aria-hidden="true">↗</span></a></p>
+        <p class="turn-more"><a class="link" href="../../#/story">完整时间线 <span class="arrow" aria-hidden="true">↗</span></a></p>
       </div>
     </section>
 
@@ -244,25 +243,25 @@
         </div>
         <div class="photo-strip">
           <figure>
-            <img src="/me/assets/photos/trip-google.webp" alt="美国山景城 Google 总部 1625 Charleston Road 的门牌，一个人站在牌旁" width="1000" height="750" loading="lazy" decoding="async" srcset="/me/assets/photos/trip-google-640.webp 640w, /me/assets/photos/trip-google.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <img src="../../assets/photos/trip-google.webp" alt="美国山景城 Google 总部 1625 Charleston Road 的门牌，一个人站在牌旁" width="1000" height="750" loading="lazy" decoding="async" srcset="../../assets/photos/trip-google-640.webp 640w, ../../assets/photos/trip-google.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">2017 · 美国 · 山景城</span><span class="photo-rec-val">Google 总部，门牌 1625 Charleston Road。三个星期里的一天。</span></figcaption>
           </figure>
           <figure>
-            <img src="/me/assets/photos/trip-pier.webp" alt="美国圣莫尼卡海滩的栈桥旁留影，身后是摩天轮" width="1000" height="750" loading="lazy" decoding="async" srcset="/me/assets/photos/trip-pier-640.webp 640w, /me/assets/photos/trip-pier.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <img src="../../assets/photos/trip-pier.webp" alt="美国圣莫尼卡海滩的栈桥旁留影，身后是摩天轮" width="1000" height="750" loading="lazy" decoding="async" srcset="../../assets/photos/trip-pier-640.webp 640w, ../../assets/photos/trip-pier.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">2017 · 美国 · 圣莫尼卡</span><span class="photo-rec-val">海滩栈桥和摩天轮</span></figcaption>
           </figure>
           <figure>
-            <img src="/me/assets/photos/trip-friend.webp" alt="室内，年长男士搭着同伴肩膀，右边穿深色 T 恤的人双手竖起大拇指" width="1000" height="750" loading="lazy" decoding="async" srcset="/me/assets/photos/trip-friend-640.webp 640w, /me/assets/photos/trip-friend.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <img src="../../assets/photos/trip-friend.webp" alt="室内，年长男士搭着同伴肩膀，右边穿深色 T 恤的人双手竖起大拇指" width="1000" height="750" loading="lazy" decoding="async" srcset="../../assets/photos/trip-friend-640.webp 640w, ../../assets/photos/trip-friend.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">2017 · 美国 · 旧金山</span><span class="photo-rec-val">和一位大学教授的合影</span></figcaption>
           </figure>
         </div>
         <div class="photo-strip photo-strip--two photo-strip--wide">
           <figure>
-            <img src="/me/assets/photos/trip-au-poster.webp" alt="大字海报：一个人背对镜头坐在长椅上，身后是弧线" width="1000" height="667" loading="lazy" decoding="async" srcset="/me/assets/photos/trip-au-poster-640.webp 640w, /me/assets/photos/trip-au-poster.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <img src="../../assets/photos/trip-au-poster.webp" alt="大字海报：一个人背对镜头坐在长椅上，身后是弧线" width="1000" height="667" loading="lazy" decoding="async" srcset="../../assets/photos/trip-au-poster-640.webp 640w, ../../assets/photos/trip-au-poster.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">澳大利亚</span><span class="photo-rec-val">一张大字海报，一个人背对镜头坐在长椅上</span></figcaption>
           </figure>
           <figure>
-            <img src="/me/assets/photos/trip-au-street.webp" alt="街边店铺前，三个人沿着人行道往前走，头上是遮阳棚" width="1000" height="659" loading="lazy" decoding="async" srcset="/me/assets/photos/trip-au-street-640.webp 640w, /me/assets/photos/trip-au-street.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <img src="../../assets/photos/trip-au-street.webp" alt="街边店铺前，三个人沿着人行道往前走，头上是遮阳棚" width="1000" height="659" loading="lazy" decoding="async" srcset="../../assets/photos/trip-au-street-640.webp 640w, ../../assets/photos/trip-au-street.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">澳大利亚</span><span class="photo-rec-val">遮阳棚下的店铺前，几个人沿着人行道往前走</span></figcaption>
           </figure>
         </div>
@@ -293,7 +292,7 @@
             </ul>
           </div>
           <div class="office-side">
-            <a class="ct-tips-link" href="/me/#/tips">班级小贴士 · 请假怎么办 <span aria-hidden="true">↗</span></a>
+            <a class="ct-tips-link" href="../../#/tips">班级小贴士 · 请假怎么办 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
 
@@ -301,14 +300,14 @@
           <p class="contact-kicker">网上 · 也可以这样找到我</p>
           <ul class="contact-list">
             <li class="contact-item">
-              <span class="contact-qr"><img src="/me/assets/qr-wechat-2x.png" alt="个人微信二维码" width="168" height="168" loading="lazy" decoding="async"></span>
+              <span class="contact-qr"><img src="../../assets/qr-wechat-2x.png" alt="个人微信二维码" width="168" height="168" loading="lazy" decoding="async"></span>
               <div class="contact-text">
                 <p class="contact-name">微信</p>
                 <p class="contact-desc">扫码添加，注明来意</p>
               </div>
             </li>
             <li class="contact-item">
-              <span class="contact-qr"><img src="/me/assets/qr-mp-2x.png" alt="微信公众号「停不下来的独行侠」二维码" width="168" height="168" loading="lazy" decoding="async"></span>
+              <span class="contact-qr"><img src="../../assets/qr-mp-2x.png" alt="微信公众号「停不下来的独行侠」二维码" width="168" height="168" loading="lazy" decoding="async"></span>
               <div class="contact-text">
                 <p class="contact-name">公众号 · 停不下来的独行侠</p>
                 <p class="contact-desc">写点政策、数据和钱的事，尽量说人话</p>
@@ -410,7 +409,7 @@
           </ol>
           <div class="photo-strip photo-strip--one">
             <figure>
-              <img src="/me/assets/photos/bank-steps.webp" alt="坐在大楼内的绿色台阶上，身后是一面红色圆形标志" width="1000" height="750" loading="lazy" decoding="async" srcset="/me/assets/photos/bank-steps-640.webp 640w, /me/assets/photos/bank-steps.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+              <img src="../../assets/photos/bank-steps.webp" alt="坐在大楼内的绿色台阶上，身后是一面红色圆形标志" width="1000" height="750" loading="lazy" decoding="async" srcset="../../assets/photos/bank-steps-640.webp 640w, ../../assets/photos/bank-steps.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
               <figcaption class="photo-rec"><span class="photo-rec-key">中国银行</span><span class="photo-rec-val">楼里的绿色台阶，身后一面红色圆标。年份已经模糊了，这两样颜色还记得清楚。</span></figcaption>
             </figure>
           </div>
@@ -609,7 +608,7 @@
                与上面 2012.5.22–29 秦皇岛那条记录对应。 -->
           <div class="photo-strip photo-strip--one">
             <figure>
-              <img src="/me/assets/photos/football-trophy-2012.webp" alt="穿着蓝色运动外套和白色球裤，手举奖杯站在赛场横幅前" width="1000" height="750" loading="lazy" decoding="async" srcset="/me/assets/photos/football-trophy-2012-640.webp 640w, /me/assets/photos/football-trophy-2012.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+              <img src="../../assets/photos/football-trophy-2012.webp" alt="穿着蓝色运动外套和白色球裤，手举奖杯站在赛场横幅前" width="1000" height="750" loading="lazy" decoding="async" srcset="../../assets/photos/football-trophy-2012-640.webp 640w, ../../assets/photos/football-trophy-2012.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
               <figcaption class="photo-rec"><span class="photo-rec-key">2012.5 · 秦皇岛</span><span class="photo-rec-val">领奖时手举奖杯，横幅写着「2011-2012 李宁中国大学生足球联赛（北区决赛）」。</span></figcaption>
             </figure>
           </div>
@@ -660,37 +659,37 @@
 
         <div class="photo-strip photo-strip--two">
           <figure>
-            <img src="/me/assets/photos/football-stand.webp" alt="坐在体育场看台上，胸前挂着赛事证件，身后是坐满人的看台" width="1000" height="750" loading="lazy" decoding="async" srcset="/me/assets/photos/football-stand-640.webp 640w, /me/assets/photos/football-stand.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <img src="../../assets/photos/football-stand.webp" alt="坐在体育场看台上，胸前挂着赛事证件，身后是坐满人的看台" width="1000" height="750" loading="lazy" decoding="async" srcset="../../assets/photos/football-stand-640.webp 640w, ../../assets/photos/football-stand.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">2009.8 · 长沙</span><span class="photo-rec-val">第十届全国中学生运动会 全国总决赛（高中组）看台留影，胸前挂着赛事证件，身后坐满了人。</span></figcaption>
           </figure>
           <figure>
-            <img src="/me/assets/photos/football-match-a.webp" alt="2018 年中国职工足球联赛总决赛现场，几名球员在争抢球" width="1000" height="750" loading="lazy" decoding="async" srcset="/me/assets/photos/football-match-a-640.webp 640w, /me/assets/photos/football-match-a.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <img src="../../assets/photos/football-match-a.webp" alt="2018 年中国职工足球联赛总决赛现场，几名球员在争抢球" width="1000" height="750" loading="lazy" decoding="async" srcset="../../assets/photos/football-match-a-640.webp 640w, ../../assets/photos/football-match-a.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">2018.11 · 惠州</span><span class="photo-rec-val">中国职工足球联赛总决赛，十一人制行业组。几名球员在场上争抢球的瞬间。</span></figcaption>
           </figure>
           <figure>
-            <img src="/me/assets/photos/football-match-b.webp" alt="2018 年江津的明星公益足球赛，红色球衣 16 号球员站在场上，旁边是当值裁判" width="1000" height="665" loading="lazy" decoding="async" srcset="/me/assets/photos/football-match-b-640.webp 640w, /me/assets/photos/football-match-b.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <img src="../../assets/photos/football-match-b.webp" alt="2018 年江津的明星公益足球赛，红色球衣 16 号球员站在场上，旁边是当值裁判" width="1000" height="665" loading="lazy" decoding="async" srcset="../../assets/photos/football-match-b-640.webp 640w, ../../assets/photos/football-match-b.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">2018.10 · 江津</span><span class="photo-rec-val">江津 2018「踢遍重庆」足球合作发展研讨会的明星公益足球赛，江津区男子足球队对阵川渝明星联队。16 号是本人，旁边是当值裁判。</span></figcaption>
           </figure>
           <figure>
-            <img src="/me/assets/photos/football-2018-huizhou.webp" alt="2018 年中国职工足球联赛总决赛现场，红色球衣球员在场上跑动，看台背景板印着赛事名称" width="1000" height="667" loading="lazy" decoding="async" srcset="/me/assets/photos/football-2018-huizhou-640.webp 640w, /me/assets/photos/football-2018-huizhou.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <img src="../../assets/photos/football-2018-huizhou.webp" alt="2018 年中国职工足球联赛总决赛现场，红色球衣球员在场上跑动，看台背景板印着赛事名称" width="1000" height="667" loading="lazy" decoding="async" srcset="../../assets/photos/football-2018-huizhou-640.webp 640w, ../../assets/photos/football-2018-huizhou.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">2018.11 · 惠州</span><span class="photo-rec-val">中国职工足球联赛总决赛，十一人制行业组。红色球衣在场上跑动，背景板印着「2018 中国足球发展基金会杯」。</span></figcaption>
           </figure>
         </div>
         <div class="photo-strip photo-strip--two photo-strip--wide">
           <figure>
-            <img src="/me/assets/photos/football-team-group.webp" alt="2021 年江津区第四届运动会的队内合影，二十多名队员，白蓝球衣，前排坐在长椅上" width="1000" height="667" loading="lazy" decoding="async" srcset="/me/assets/photos/football-team-group-640.webp 640w, /me/assets/photos/football-team-group.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <img src="../../assets/photos/football-team-group.webp" alt="2021 年江津区第四届运动会的队内合影，二十多名队员，白蓝球衣，前排坐在长椅上" width="1000" height="667" loading="lazy" decoding="async" srcset="../../assets/photos/football-team-group-640.webp 640w, ../../assets/photos/football-team-group.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">2021.10 · 江津</span><span class="photo-rec-val">「三五三三杯」江津区第四届运动会 · 足球项目（在津高校组）的队内合影，二十多人，白蓝球衣，前排坐在长椅上，球摆在脚边。</span></figcaption>
           </figure>
           <figure>
-            <img src="/me/assets/photos/football-team-lineup.webp" alt="11 名队员的赛前合影，白色球衣，胸前印着中国银行与中信的标识" width="1000" height="750" loading="lazy" decoding="async" srcset="/me/assets/photos/football-team-lineup-640.webp 640w, /me/assets/photos/football-team-lineup.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <img src="../../assets/photos/football-team-lineup.webp" alt="11 名队员的赛前合影，白色球衣，胸前印着中国银行与中信的标识" width="1000" height="750" loading="lazy" decoding="async" srcset="../../assets/photos/football-team-lineup-640.webp 640w, ../../assets/photos/football-team-lineup.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">2016.9 · 天津滨海新区</span><span class="photo-rec-val">首届全国行业职工足球联赛赛前合影，中国银行与国安梯队联合组队、代表中国金融体协。</span></figcaption>
           </figure>
           <figure>
-            <img src="/me/assets/photos/football-team-talk.webp" alt="赛前准备会，一个人站在前面讲解，队员穿红色球衣坐成一排听" width="1000" height="667" loading="lazy" decoding="async" srcset="/me/assets/photos/football-team-talk-640.webp 640w, /me/assets/photos/football-team-talk.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <img src="../../assets/photos/football-team-talk.webp" alt="赛前准备会，一个人站在前面讲解，队员穿红色球衣坐成一排听" width="1000" height="667" loading="lazy" decoding="async" srcset="../../assets/photos/football-team-talk-640.webp 640w, ../../assets/photos/football-team-talk.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">赛前准备会</span><span class="photo-rec-val">一个人站在前面讲，队员穿红色球衣坐成一排听，前面架着投影。</span></figcaption>
           </figure>
           <figure>
-            <img src="/me/assets/photos/football-award-team.webp" alt="2009 年全国中学生足球联赛总决赛赛后合影，白色球衣配红色短裤，几名队员胸前挂着奖牌" width="670" height="502" loading="lazy" decoding="async" srcset="/me/assets/photos/football-award-team-640.webp 640w, /me/assets/photos/football-award-team.webp 670w" sizes="(min-width:768px) 670px, 92vw">
+            <img src="../../assets/photos/football-award-team.webp" alt="2009 年全国中学生足球联赛总决赛赛后合影，白色球衣配红色短裤，几名队员胸前挂着奖牌" width="670" height="502" loading="lazy" decoding="async" srcset="../../assets/photos/football-award-team-640.webp 640w, ../../assets/photos/football-award-team.webp 670w" sizes="(min-width:768px) 670px, 92vw">
             <figcaption class="photo-rec"><span class="photo-rec-key">2009.7 · 重庆</span><span class="photo-rec-val">全国中学生足球联赛（俗称「耐克杯」）全国总决赛（高中组）赛后合影，全国亚军。白色球衣、红色短裤，胸前挂着奖牌。19 号是本人。</span></figcaption>
           </figure>
         </div>
@@ -717,7 +716,7 @@
           </div>
           <div class="photo-strip photo-strip--doc">
             <figure>
-              <img src="/me/assets/photos/football-coach-champion-2021.webp" alt="一支穿青绿色球衣的球队在草地上合影，队员挂着奖牌、举起双手，中间的人把一张奖状举过头顶" width="1400" height="933" loading="lazy" decoding="async" srcset="/me/assets/photos/football-coach-champion-2021-640.webp 640w, /me/assets/photos/football-coach-champion-2021.webp 1400w" sizes="(min-width:768px) 1000px, 92vw">
+              <img src="../../assets/photos/football-coach-champion-2021.webp" alt="一支穿青绿色球衣的球队在草地上合影，队员挂着奖牌、举起双手，中间的人把一张奖状举过头顶" width="1400" height="933" loading="lazy" decoding="async" srcset="../../assets/photos/football-coach-champion-2021-640.webp 640w, ../../assets/photos/football-coach-champion-2021.webp 1400w" sizes="(min-width:768px) 1000px, 92vw">
               <figcaption class="photo-rec"><span class="photo-rec-key">2021.10 · 江津 · 在津高校组第一名</span><span class="photo-rec-val">领奖后的全队合影，队员挂着奖牌，中间把奖状举过头顶。奖状上的字过曝看不清。</span></figcaption>
             </figure>
           </div>
@@ -741,8 +740,41 @@
       <div class="container">
         <div class="blog-wrap">
           <h1 class="h1" id="blog-h1">博客</h1>
-          <p class="blog-count num" id="blog-count"></p>
-          <div class="blog-list"></div>
+          <p class="blog-count num" id="blog-count">26 篇 · 2020 – 2026</p>
+          <div class="blog-list">
+<!-- BLOG_INDEX_START -->
+<div class="blog-year num">2026</div>
+<a class="blog-row" data-slug="ai-student-aid-website" data-permalink="blog/ai-student-aid-website/" href="../../blog/ai-student-aid-website/"><span class="blog-meta"><span class="num">12.27</span></span><h2 class="blog-title">我没学过编程，是怎样用 AI 搭建一个学生资助政策查询网站的？</h2><span class="blog-desc">从重复答疑出发，给资助同行的零基础 AI 建站实操指南</span></a>
+<a class="blog-row" data-slug="typewords" data-permalink="blog/typewords/" href="../../blog/typewords/"><span class="blog-meta"><span class="num">11.15</span></span><h2 class="blog-title">白嫖了一个 1.1 万星的开源背单词工具，网页直接用，不用下载</h2><span class="blog-desc">免费、不注册、50 多套词库；我装过本地版，有三个坑。</span></a>
+<a class="blog-row" data-slug="why-not-buy-house" data-permalink="blog/why-not-buy-house/" href="../../blog/why-not-buy-house/"><span class="blog-meta"><span class="num">11.15</span></span><h2 class="blog-title">我为什么不建议现在就买房</h2><span class="blog-desc">把一套房子 30 年要付出去的钱摆成两行，再谈要不要买。</span></a>
+<a class="blog-row" data-slug="cost-you-cannot-see" data-permalink="blog/cost-you-cannot-see/" href="../../blog/cost-you-cannot-see/"><span class="blog-meta"><span class="num">11.12</span></span><h2 class="blog-title">投资里最贵的那笔钱，账上看不见</h2><span class="blog-desc">0.2% 和 1.5% 只差 1.3 个点，30 年后差 221 万。</span></a>
+<a class="blog-row" data-slug="ai-cannot-judge" data-permalink="blog/ai-cannot-judge/" href="../../blog/ai-cannot-judge/"><span class="blog-meta"><span class="num">11.08</span></span><h2 class="blog-title">AI 能给你答案，给不了你判断</h2><span class="blog-desc">它写的比你好，但前提对不对，只有你知道。</span></a>
+<a class="blog-row" data-slug="three-hours-interview" data-permalink="blog/three-hours-interview/" href="../../blog/three-hours-interview/"><span class="blog-meta"><span class="num">07.16</span></span><h2 class="blog-title">花三小时看了一场访谈</h2><span class="blog-desc">马斯克和彼得·迪亚曼迪斯那场对谈，我分两天看完，有一段倒回去听了三遍。</span></a>
+<a class="blog-row" data-slug="deep-reading-method" data-permalink="blog/deep-reading-method/" href="../../blog/deep-reading-method/"><span class="blog-meta"><span class="num">07.15</span></span><h2 class="blog-title">一套可以反复复用的深度读书方法：读完一本书，真正解决一个难题</h2><span class="blog-desc">读书方法：读完整本、解决一个真问题，而不是打卡</span></a>
+<a class="blog-row" data-slug="socratopia" data-permalink="blog/socratopia/" href="../../blog/socratopia/"><span class="blog-meta"><span class="num">07.14</span></span><h2 class="blog-title">Socratopia：一个不给答案的 AI 学习工具</h2><span class="blog-desc">一个不给答案的 AI 学习工具，逼你自己想</span></a>
+<a class="blog-row" data-slug="learn-by-doing" data-permalink="blog/learn-by-doing/" href="../../blog/learn-by-doing/"><span class="blog-meta"><span class="num">07.13</span></span><h2 class="blog-title">有一种学习方法我用了六年才知道它不算学习</h2><span class="blog-desc">在银行学的那些，辞职以后基本用不上。后来换了个学法。</span></a>
+<a class="blog-row" data-slug="middle-age-bitterness" data-permalink="blog/middle-age-bitterness/" href="../../blog/middle-age-bitterness/"><span class="blog-meta"><span class="num">05.09</span></span><h2 class="blog-title">中年人的戾气，不是性格问题，是商业模式问题</h2><span class="blog-desc">戾气不是性格，是处境；没人为你的情绪买单</span></a>
+<a class="blog-row" data-slug="involution-trap" data-permalink="blog/involution-trap/" href="../../blog/involution-trap/"><span class="blog-meta"><span class="num">04.06</span></span><h2 class="blog-title">内卷：达尔文的恶魔陷阱</h2><span class="blog-desc">内卷不是努力，是达尔的磨盘</span></a>
+<a class="blog-row" data-slug="shackles-of-meaning" data-permalink="blog/shackles-of-meaning/" href="../../blog/shackles-of-meaning/"><span class="blog-meta"><span class="num">04.05</span></span><h2 class="blog-title">意义的枷锁：“普通”为何成了这个时代的奢侈品？</h2><span class="blog-desc">普通人的「意义」，在哪个时代都不便宜</span></a>
+<a class="blog-row" data-slug="shedding-shell" data-permalink="blog/shedding-shell/" href="../../blog/shedding-shell/"><span class="blog-meta"><span class="num">04.05</span></span><h2 class="blog-title">脱壳时刻：AI迫使我们告别技能身份，回归“你是谁”</h2><span class="blog-desc">AI 拿走技能后，剩下的那个你才是你</span></a>
+<a class="blog-row" data-slug="own-your-brain" data-permalink="blog/own-your-brain/" href="../../blog/own-your-brain/"><span class="blog-meta"><span class="num">03.13</span></span><h2 class="blog-title">从租用大脑到拥有大脑</h2><span class="blog-desc">在自己硬盘上跑模型之后，我重新理解「拥有」和「租用」这两个词。</span></a>
+<a class="blog-row" data-slug="no-pre-made-knowledge" data-permalink="blog/no-pre-made-knowledge/" href="../../blog/no-pre-made-knowledge/"><span class="blog-meta"><span class="num">02.27</span></span><h2 class="blog-title">别吃知识的预制菜</h2><span class="blog-desc">把一本书压成三条要点，是一种很隐蔽的偷懒。</span></a>
+<a class="blog-row" data-slug="broad-interests" data-permalink="blog/broad-interests/" href="../../blog/broad-interests/"><span class="blog-meta"><span class="num">01.19</span></span><h2 class="blog-title">如果你兴趣广泛，切莫虚度未来两三年</h2><span class="blog-desc">兴趣广泛不是缺点，是还没被整理的能力</span></a>
+<div class="blog-year num">2025</div>
+<a class="blog-row" data-slug="how-to-learn-in-ai-era" data-permalink="blog/how-to-learn-in-ai-era/" href="../../blog/how-to-learn-in-ai-era/"><span class="blog-meta"><span class="num">08.27</span></span><h2 class="blog-title">AI时代如何学习？</h2><span class="blog-desc">AI 时代，学习的顺序变了</span></a>
+<a class="blog-row" data-slug="yap-island-money" data-permalink="blog/yap-island-money/" href="../../blog/yap-island-money/"><span class="blog-meta"><span class="num">04.19</span></span><h2 class="blog-title">从雅浦岛石币到银行数字：我们都是被框架操控的傀儡</h2><span class="blog-desc">从石币到数字，钱的形态在变，游戏没变</span></a>
+<a class="blog-row" data-slug="work-life-meaning" data-permalink="blog/work-life-meaning/" href="../../blog/work-life-meaning/"><span class="blog-meta"><span class="num">03.19</span></span><h2 class="blog-title">工作、生活和意义的拉扯：寻找平衡的另一种可能</h2><span class="blog-desc">工作、生活、意义，拉扯本身可能就是答案</span></a>
+<a class="blog-row" data-slug="money-mental-model" data-permalink="blog/money-mental-model/" href="../../blog/money-mental-model/"><span class="blog-meta"><span class="num">03.17</span></span><h2 class="blog-title">改变我财务人生的简单心智模型：聚焦 “重大金钱决策”</h2><span class="blog-desc">决定财务人生的不是细节，是几个大决策</span></a>
+<a class="blog-row" data-slug="money-is-not-real" data-permalink="blog/money-is-not-real/" href="../../blog/money-is-not-real/"><span class="blog-meta"><span class="num">03.16</span></span><h2 class="blog-title">金钱并不是真实存在的东西（Money is not real）</h2><span class="blog-desc">钱是一场信任游戏，别把记分牌当财富</span></a>
+<a class="blog-row" data-slug="digital-evolution" data-permalink="blog/digital-evolution/" href="../../blog/digital-evolution/"><span class="blog-meta"><span class="num">02.25</span></span><h2 class="blog-title">数字洪流中的进化论：多维能力锻造与反脆弱生存法则</h2><span class="blog-desc">信息洪流里，多维度能力才是反脆弱</span></a>
+<a class="blog-row" data-slug="slow-is-sincere" data-permalink="blog/slow-is-sincere/" href="../../blog/slow-is-sincere/"><span class="blog-meta"><span class="num">02.15</span></span><h2 class="blog-title">慢慢来是一种诚意，长文本更适合深度思考。</h2><span class="blog-desc">长文本正在死去，而深度思考需要它</span></a>
+<a class="blog-row" data-slug="zhuanshengben-truth" data-permalink="blog/zhuanshengben-truth/" href="../../blog/zhuanshengben-truth/"><span class="blog-meta"><span class="num">01.24</span></span><h2 class="blog-title">专升本的真相：是命运的门票，还是学历的陷阱？</h2><span class="blog-desc">专升本：门票还是陷阱，取决于你用它换什么</span></a>
+<div class="blog-year num">2021</div>
+<a class="blog-row" data-slug="age-30" data-permalink="blog/age-30/" href="../../blog/age-30/"><span class="blog-meta"><span class="num">02.22</span></span><h2 class="blog-title">30 岁，我的人生旅程刚开始</h2><span class="blog-desc">2021 年生日写的，时间线上大部分节点出自这里。</span></a>
+<div class="blog-year num">2020</div>
+<a class="blog-row" data-slug="ten-k-usd-society" data-permalink="blog/ten-k-usd-society/" href="../../blog/ten-k-usd-society/"><span class="blog-meta"><span class="num">02.27</span></span><h2 class="blog-title">“万元美金社会”社会的职业选择</h2><span class="blog-desc">万元美金社会来临，职业选择要换算法</span></a>
+<!-- BLOG_INDEX_END -->
+          </div>
         </div>
       </div>
     </section>
@@ -753,25 +785,25 @@
        视图 4½ · /post（博客详情，站内全文）
        每篇文章 = 一个 <template data-art>；博客列表由脚本据此生成，只维护一处。
        ====================================================================== -->
-  <div class="view" data-view="/post" id="view-post">
+  <div class="view is-active" data-view="/post" id="view-post">
 
     <section class="section post-section" aria-labelledby="post-h1">
       <div class="container">
         <div class="post-measure">
-          <a class="post-back" href="/me/#/blog">← 全部文章</a>
+          <a class="post-back" href="../../#/blog">← 全部文章</a>
           <h1 class="h1" id="post-h1">从雅浦岛石币到银行数字：我们都是被框架操控的傀儡</h1>
           <p class="post-lede" id="post-lede">从石币到数字，钱的形态在变，游戏没变</p>
-          <p class="post-meta" id="post-meta">2025.04.19</p>
-          <div class="post-body" id="post-body" data-slug="yap-island-money"><p>你认为自己活得明白吗？</p>
+          <p class="post-meta" id="post-meta">2025.04.19 · 1,860 字 · 约 5 分钟</p>
+          <nav class="article-toc" aria-label="本文目录"><details><summary>本文目录</summary><ol><li><a href="#chapter-1">你的框架，困住你的牢笼</a></li><li><a href="#chapter-2">一个黑十字架 = 全岛崩溃</a></li><li><a href="#chapter-3">数字游戏：现代人的新宗教</a></li><li><a href="#chapter-4">你以为你很清醒？</a></li><li><a href="#chapter-5">王川框架：救你出火坑的五招</a></li><li><a href="#chapter-6">你想做傀儡还是操纵者？</a></li><li><a href="#chapter-7">思考题</a></li><li><a href="#chapter-8">互动话题</a></li></ol></details></nav><div class="post-body" id="post-body" data-slug="yap-island-money"><p>你认为自己活得明白吗？</p>
 
     <figure class="art-figure">
-      <img src="/me/assets/blog/stone-wheel.webp" alt="草地上半埋着一枚巨大的圆形石轮，中间带孔，表面粗糙有岁月痕迹" srcset="/me/assets/blog/stone-wheel-640.webp 640w, /me/assets/blog/stone-wheel.webp 1200w" sizes="(max-width: 767px) calc(100vw - 68px), 600px" width="1200" height="800" loading="lazy" decoding="async">
+      <img src="../../assets/blog/stone-wheel.webp" alt="草地上半埋着一枚巨大的圆形石轮，中间带孔，表面粗糙有岁月痕迹" srcset="../../assets/blog/stone-wheel-640.webp 640w, ../../assets/blog/stone-wheel.webp 1200w" sizes="(max-width: 767px) calc(100vw - 68px), 600px" width="1200" height="800" loading="lazy" decoding="async">
       <figcaption>雅浦岛的石币。沉在海里的人照样富，因为所有人都认它——钱从来不是那块石头。</figcaption>
     </figure>
     <p>昨天，我朋友小张拿着手机给我看他的蚂蚁财富： 「看，又涨了2000多。」 眼睛里闪烁着胜利的光芒，仿佛那串数字就是他生命的意义。</p>
     <p>而就在太平洋的一个小岛上，一群人围着直径 4 米的石头争得面红耳赤——那是他们眼中的「钱」。</p>
     <p>你笑他们愚昧，却没看到你和他们一模一样。</p>
-    <h2>你的框架，困住你的牢笼</h2>
+    <h2 id="chapter-1">你的框架，困住你的牢笼</h2>
     <p>英文有个词，叫做 narrative，中文有翻译为“叙事”，也有翻译为“三观”，可以理解为对事情的一种描述和思维框架。</p>
     <p>同一件事，对于不同的观察者，可能会有完全不同，但又可自洽的 narrative。</p>
     <p>大多数人，每天上班，开车在路上来回两个小时，公司里工作八个小时，这是自己理解的框架。</p>
@@ -780,7 +812,7 @@
     <p>笑死了，对吧？</p>
     <p>但这就是你，此时此刻正在过的生活。</p>
     <p>同一个世界，两种完全不同的解释，却都能自圆其说。</p>
-    <h2>一个黑十字架 = 全岛崩溃</h2>
+    <h2 id="chapter-2">一个黑十字架 = 全岛崩溃</h2>
     <p>雅浦岛，位于西太平洋，介于菲律宾和关岛之间。岛上居民几百年来一直用巨大的圆形石头作为货币，叫「石币」。</p>
     <p>有趣的是，这些石头重得要死，根本搬不动。所以交易时，岛民们只是口头宣布：「这块石头从今天起是你的了。」 然后所有人都认可，交易完成。</p>
     <p>荒唐吧？可等等... 再想想你的支付宝里那串数字？</p>
@@ -790,7 +822,7 @@
     <p>就一个小小的黑色标记，岛上立刻鸡飞狗跳。</p>
     <p>岛民们慌了，哭了，跪了，最后乖乖去修路——只为了赎回他们心中的「财富」。</p>
     <p>现在告诉我，如果明天银行系统崩溃，你的账户显示余额为 0，你会比雅浦岛居民更淡定吗？</p>
-    <h2>数字游戏：现代人的新宗教</h2>
+    <h2 id="chapter-3">数字游戏：现代人的新宗教</h2>
     <p>「您的账户余额为 ￥83,721.45」</p>
     <p>看到这行字，你心里踏实了，睡得着觉了。</p>
     <p>为了让这串数字变得更大，你每天忍受 2 小时通勤，8 小时工作，无数个加班的夜晚，领导的白眼，同事的明枪暗箭。</p>
@@ -799,16 +831,16 @@
     <p>如果明天系统瘫痪，或者货币贬值，或者银行破产——这些数字瞬间就会灰飞烟灭。</p>
     <p>而你为之奋斗的大半生，也会在一夜之间变得毫无意义。</p>
     <p>2008 年那场金融危机，多少人看着自己的退休金少了 40%，崩溃得差点跳楼？跟雅浦岛那些因为石头被涂黑而发疯的土著，有什么本质区别？</p>
-    <h2>你以为你很清醒？</h2>
+    <h2 id="chapter-4">你以为你很清醒？</h2>
     <p>每个时代都有自己的框架陷阱：</p>
     <ul><li>• 雅浦岛人：石头 = 财富</li><li>• 中世纪欧洲人：上帝 = 一切</li><li>• 现代人：数字 = 成功</li></ul>
     <p>你可能会嘲笑前两者的愚蠢，却浑然不觉自己正深陷第三种。</p>
     <p>朋友圈里，某位大佬又晒出了年入百万的截图，点赞如潮。你夜不能寐，焦虑得想吐——因为你的「数字」没他的大。</p>
     <p>你说这不是现代版的石币崇拜是什么？</p>
-    <h2>王川框架：救你出火坑的五招</h2>
+    <h2 id="chapter-5">王川框架：救你出火坑的五招</h2>
     <p>知名投资人王川提出了一个全新的思考框架（我私下叫它「王川框架」）：</p>
     <p>1⃣ 解决实际问题才是第一位的。不是赚钱，不是攒数字。钱只是副产品，问题才是主菜。2⃣ 先认清你真正的问题。大多数人连自己要解决什么问题都搞不清，就忙着追逐别人的目标。3⃣ 看本质不看表象。你缺的真不是钱，可能是安全感，可能是认同，可能是影响力。4⃣ 工欲善其事，必先利其器。花 80% 的时间提升能力，20% 的时间行动，比反过来效果好 10 倍。5⃣ 定期清理你的三观。就像手机需要更新系统一样，你的思维框架也需要定期升级。</p>
-    <h2>你想做傀儡还是操纵者？</h2>
+    <h2 id="chapter-6">你想做傀儡还是操纵者？</h2>
     <p>当德国人在雅浦岛石币上涂上黑十字时，岛民们崩溃了，因为他们被自己的框架困住了。</p>
     <p>当你的领导说「今年绩效评级为 C」时，你也崩溃了，因为你同样被自己的框架困住了。</p>
     <p>框架不会消失，但你可以选择：</p>
@@ -817,16 +849,16 @@
     <p>如果答案是「会」，那么恭喜你，你和雅浦岛上那些因为石头被涂黑而发疯的原始人，没有任何区别。</p>
     <p>真正的财富，从来不是石头，也不是数字。</p>
     <p>今天，你想继续当傀儡，还是学会操控自己的线？</p>
-    <h2>思考题</h2>
+    <h2 id="chapter-7">思考题</h2>
     <p>如果你的所有账户今天全部归零，生活会崩溃吗？你的真正价值在哪里？</p>
-    <h2>互动话题</h2>
+    <h2 id="chapter-8">互动话题</h2>
     <p>分享一个你曾经深信不疑，后来发现完全错误的「人生信条」，它是怎么坑了你的？</p></div>
-          <div class="post-more" id="post-more" hidden>
+          <div class="post-more" id="post-more">
             <p class="post-more-head">继续读</p>
-            <ol class="post-more-list" id="post-more-list"></ol>
+            <ol class="post-more-list" id="post-more-list"><li><a class="post-more-link" href="../../blog/why-not-buy-house/"><span class="post-more-title">我为什么不建议现在就买房</span><span class="post-more-date num">2026.11</span></a></li><li><a class="post-more-link" href="../../blog/cost-you-cannot-see/"><span class="post-more-title">投资里最贵的那笔钱，账上看不见</span><span class="post-more-date num">2026.11</span></a></li></ol>
           </div>
           <div class="post-foot">
-            <a href="/me/#/blog">← 全部文章</a>
+            <a href="../../#/blog">← 全部文章</a>
             <span id="post-foot-note">2025.04.19</span>
           </div>
         </div>
@@ -843,7 +875,7 @@
   <div class="view" data-view="/tips" id="view-tips">
     <section class="section" aria-labelledby="tips-h1">
       <div class="container">
-        <a class="post-back tips-back" href="/me/">← 回首页</a>
+        <a class="post-back tips-back" href="../../">← 回首页</a>
         <h1 class="h1" id="tips-h1">班级小贴士</h1>
         <p class="tips-lead">给学生留的一页。平时问得最多的是请假，把流程和模板放在这儿，照着填就行。</p>
 
@@ -886,7 +918,7 @@
      tools/build_articles.py 生成独立页与 sitemap；首页脚本按需异步加载，不内联。
      正文允许的标签：p / h2 / h3 / blockquote / ul / ol / li / hr / strong / em / a /
      table / thead / tbody / tr / th / td / code。 -->
-<div id="articles" hidden></div>
+
 
 <footer class="site-footer">
   <div class="container">
@@ -905,7 +937,7 @@
     <!-- 2026-11-15 站长选定的收尾文字，出自他自己 2021-02 的《30 岁，我的人生旅程刚开始》末段。
          逐句摘自原文，只统一了简繁、去掉省略号，没有改写；完整那段在 #/blog/age-30 里。 -->
     <p class="foot-creed">不管愿不愿意接受，在亿万年之后，属于人类文明的一切痕迹都将被抹去。我们主观意识下的车与房，其实根本没有意义与价值；我们拼尽全力赚取的金钱，在脱离了人类社会体系后，也不过就是一张张纸。你唯一能带走的，是你的精神与信仰。</p>
-    <p class="foot-creed-link"><a class="link" href="/me/blog/age-30/">全文 <span class="arrow" aria-hidden="true">↗</span></a></p>
+    <p class="foot-creed-link"><a class="link" href="../../blog/age-30/">全文 <span class="arrow" aria-hidden="true">↗</span></a></p>
     <p class="foot-copyright">© 2026 Chew Teck Wai · 保留所有权利 · <a class="link link--accent" href="https://aot528800-hash.github.io/" target="_blank" rel="noopener">资助政策查询</a> · <a class="link" href="https://github.com/aot528800-hash/me/blob/main/LICENSE" target="_blank" rel="noopener">使用条款</a></p>
   </div>
 </footer>
@@ -926,7 +958,7 @@
   <p class="lightbox-cap" id="lightbox-cap"></p>
 </div>
 
-<script src="/me/assets/site.js?v=4a065d15"></script>
+<script src="../../assets/site.js?v=479bdfee"></script>
 
 
 
