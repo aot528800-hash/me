@@ -1799,6 +1799,28 @@ html.lb-locked .to-top{ display:none; }
   border-radius:var(--radius-code);
   padding:1px 5px;
 }
+/* 代码块 / 可复制的 AI 提示词：整块保留换行，长行在窄屏自动折行，不撑破版面。 */
+.post-body pre{
+  margin:1.9em 0;
+  padding:var(--space-4) var(--space-5);
+  background:var(--color-surface);
+  border:1px solid var(--color-border-subtle);
+  border-radius:var(--radius-card);
+  overflow-x:auto;
+}
+.post-body pre code{
+  display:block;
+  padding:0;
+  background:transparent;
+  border-radius:0;
+  font-family:var(--font-mono);
+  font-size:var(--fs-small);
+  line-height:1.75;
+  color:var(--color-text-primary);
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
 
 /* 文末收束：细线 + 回到列表。文章读完要有个落点，不能直接撞进页脚 */
 .post-foot{
@@ -1857,6 +1879,11 @@ html.lb-locked .to-top{ display:none; }
 .post-foot a:hover{ color:var(--brand-accent-text); }
 @media (max-width:720px){
   .post-body table{ display:block; overflow-x:auto; }
+  /* 五列表格在窄屏不要被压成一列一两个字：给单元格保底宽度，让表格自身横向滑动。 */
+  .post-body table[data-cols="5"]{ scrollbar-width:thin; }
+  .post-body table[data-cols="5"] th,
+  .post-body table[data-cols="5"] td{ min-width:96px; }
+  .post-body pre{ padding:var(--space-4); }
 }
 
 a.blog-row{ text-decoration:none; }
@@ -1865,6 +1892,7 @@ a.blog-row:hover .blog-title{ color:var(--brand-accent-text); }
 @media (prefers-color-scheme:dark){
   .post-body h3, .post-body strong, .post-body th{ color:#E8EDF2; }
   .post-body code{ background:#26302A; }
+  .post-body pre{ background:#26302A; }
   /* 焦琥珀小字在深底上对比度不足时，正文链接与列表圆点要提亮 */
   .post-body a, .post-body li::marker{ color:#B7D8BE; }
   .post-back:hover, .post-foot a:hover,
