@@ -681,6 +681,14 @@ img{ display:block; max-width:100%; }
   padding-top:var(--space-3);      /* 12 */
   border-top:1px solid var(--color-border-subtle);
 }
+/* 不蒜子站点计数（2026-12-28 接入）：版权信息带最后一行，版式沿用
+   .site-footer p 的 12px 基线，只把数字抬成次级色。 */
+.site-footer .foot-busuanzi{
+  margin-top:var(--space-1);       /* 4 */
+}
+.site-footer .foot-busuanzi .num{
+  color:var(--color-text-secondary);
+}
 
 /* ==========================================================================
    B-9 /story 阅读版式
