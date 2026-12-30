@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-route="/post" data-default-route="/post" data-default-slug="six-prompts-workflow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<!-- 手机浏览器自己那条地址栏也跟着页面走：iOS Safari 与 Android Chrome 都认。
+     不写的话，米白的页面顶在一条纯白（或纯黑）的浏览器栏下面，第一眼就断层。 -->
+<meta name="theme-color" content="#F7F2E8" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#121820" media="(prefers-color-scheme:dark)">
+<title>高手用 AI，很少说「再改一次」 — Chew Teck Wai</title>
+<meta name="description" content="六组可直接复制的提示词，把「再改一次」变成有验收标准的协作。">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+
+<!-- B2 首页 OG / Twitter / canonical 一套。静态写死，不靠 JS（微信爬虫不执行 JS）
+     地址用的是 DEPLOY.md 方案 A 的落地地址（仓库 me）。**哪天买了自己的域名，只改这三行**
+     —— og:url、og:image、canonical，其余不用动。
+     og:image 是 1200×630 的图，与首屏同一套配色和同一个头像圆，微信转发时不再是空白卡。 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chew Teck Wai">
+<meta property="og:title" content="高手用 AI，很少说「再改一次」">
+<meta property="og:description" content="六组可直接复制的提示词，把「再改一次」变成有验收标准的协作。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://aot528800-hash.github.io/me/blog/six-prompts-workflow/">
+<meta property="og:image" content="https://aot528800-hash.github.io/me/assets/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chew Teck Wai 的卡通头像与身份说明">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://aot528800-hash.github.io/me/blog/six-prompts-workflow/">
+
+<!-- B1 结构化数据：只放已授权事实，域名未定不写 url -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "高手用 AI，很少说「再改一次」", "description": "六组可直接复制的提示词，把「再改一次」变成有验收标准的协作。", "datePublished": "2026-12-30", "author": {"@type": "Person", "name": "Chew Teck Wai"}}</script>
+
+<!-- 路由初始化成功后由 site.js 启用视图切换；脚本失败时保持静态内容可读。 -->
+<link rel="stylesheet" href="../../assets/site.css?v=97ae0488">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+
+
+<!-- /story 顶部阅读进度线 · 全站唯一非灰阶色使用处之一 -->
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- B-0 全站公共 Header：静态不吸顶，右侧导航 3 项 -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../" lang="en">Chew Teck Wai</a>
+    <div class="header-nav-wrap">
+      <nav class="site-nav" aria-label="主导航">
+        <a href="../../#/story">时间线</a>
+        <a href="../../#/football">足球</a>
+        <a href="../../#/blog">博客</a>
+      </nav>
+      <a class="btn btn--blue header-cta" href="../../#/contact" data-contact>联系我</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- ======================================================================
+       视图 1 · 首页（PRD v1.2 附录 A.2，4 个区块）
+       ====================================================================== -->
+  <div class="view" data-view="/" id="view-home">
+
+    <!-- 区块 ① Hero：PRD M1 / 内容清单 A-① / 设计规范 B-2 -->
+    <section class="section" aria-labelledby="hero-name">
+      <div class="container hero-wrap">
+        <div class="hero-plate">
+          <h1 class="hero-name" id="hero-name" lang="en">Chew Teck Wai</h1>
+          <div class="hero-body">
+            <div class="hero-text">
+              <p class="hero-big">踢球二十多年<br>毕业进银行，干了五年，辞职<br>去高校做辅导员，写公众号<br><em>2022 年 9 月起做学生资助</em></p>
+              <p class="btn-row">
+                <a class="btn btn--ink" href="../../#/story">时间线</a>
+                <a class="btn btn--blue" href="../../#/football">足球记录</a>
+                <a class="btn btn--ghost" href="../../#/blog">博客</a>
+              </p>
+            </div>
+            <div class="hero-media">
+              <div class="hero-photo">
+              <!-- 头像是在 1024 线稿上按亮度重新键出 alpha、再按原构图裁 604 方框得到的：
+                   既有真正的透明底，又有 640 的真实分辨率（旧图是 256 放大，retina 上发虚）。
+                   46KB 的 WebP，比原来 53KB 的 256px PNG 还小，却清晰一倍。
+                   没用 AVIF：36KB 更小，但 GitHub Pages 的 .avif MIME 无法在本机验证，
+                   <source> 加载失败不会回落到 <img>，赌不起。 -->
+              <img src="../../assets/avatar-640.webp" alt="Chew Teck Wai 的线稿肖像" width="640" height="640" decoding="async" fetchpriority="high">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 区块 ② 来路：PRD M2 / 内容清单 A-② 方案 B（4 节点） / 设计规范 B-3 -->
+    <section class="section reveal" aria-labelledby="tl-title">
+      <div class="container">
+        <div class="sec-open">
+          <h2 class="h2" id="tl-title">来路</h2>
+        </div>
+        <ol class="timeline">
+          <li class="tl-item">
+            <span class="tl-time num">2004 – 2010</span>
+            <span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>
+            <p class="tl-org">重庆市第七中学校 <span class="tl-place">· 初中、高中</span></p>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time num">2010 – 2014</span>
+            <span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>
+            <p class="tl-org">西安财经大学 <span class="tl-place">· 本科（当时校名为西安财经学院，2018 年更名）；期间一直为当时的陕西浐灞做足球数据分析</span></p>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time num">2014.6 – 2016</span>
+            <span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>
+            <p class="tl-org">中国银行 <span class="tl-place">· 理财经理，重庆</span></p>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time num">2016 – 2019.7</span>
+            <span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>
+            <p class="tl-org">中国银行总行 <span class="tl-place">· 间歇借调，北京</span></p>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time num">2019.9 –</span>
+            <span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>
+            <p class="tl-org">重庆工程职业技术大学 <span class="tl-place">· 两所学院专职辅导员，2022.9 转学生处资助管理中心</span></p>
+          </li>
+          <li class="tl-item tl-item--parallel">
+            <span class="tl-time num">2020.9 – 2023.6</span>
+            <span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>
+            <p class="tl-org">华东交通大学 <span class="tl-place">· 教育学硕士，和工作同期读的</span></p>
+          </li>
+        </ol>
+        <p class="turn-more"><a class="link" href="../../#/story">完整时间线 <span class="arrow" aria-hidden="true">↗</span></a></p>
+      </div>
+    </section>
+
+    <!-- 区块 ② 一直在玩（J-27 重排 / J-28 字号归位）：兴趣是主角，原「顺带」那句升为章节主句；
+         作品退成三条从属例证，公众号系列由 3 条砍到 2 条，主页不做公众号目录。
+         J-28：主句退回导语档（≤24px），五个兴趣名升为 28px 琥珀高亮——该大的大，该小的小。 -->
+    <section class="section reveal" aria-labelledby="play-title">
+      <div class="container">
+        <div class="sec-open">
+          <h2 class="h2" id="play-title">一直在玩</h2>
+        </div>
+
+        <ul class="play-list" aria-label="平时在玩的几件事">
+          <li>
+            <span class="play-key">投资理财</span>
+            <span class="play-note">从怎么买第一支 ETF 写到净值、成本和分类，给普通人讲成人话。</span>
+          </li>
+          <li>
+            <span class="play-key">足球</span>
+            <span class="play-note">踢了二十多年球，现在主要是看球和分析数据</span>
+          </li>
+          <li>
+            <span class="play-key">读书</span>
+            <span class="play-note">读完一本拿去解决一个真问题，不打卡</span>
+          </li>
+          <li>
+            <span class="play-key">旅行</span>
+            <span class="play-note">2017 年在美国待了三个星期，后来又去过韩国、日本、澳大利亚。</span>
+          </li>
+          <li>
+            <span class="play-key">用 AI 折腾</span>
+            <span class="play-note">写过几篇关于 AI 和学习的文章，也在自己硬盘上跑过模型。</span>
+          </li>
+        </ul>
+
+        <div class="play-work">
+          <ul class="play-work-list">
+            <li>
+              <span class="play-work-name">足球数据分析</span>
+              <span class="play-work-tag">公众号 · 8 篇</span>
+              <span class="play-work-desc">先讲清数据术语和清洗，再用中超前 15 轮做了 6 份分析报告。</span>
+            </li>
+            <li>
+              <span class="play-work-name">ETF 投资教程</span>
+              <span class="play-work-tag">公众号 · 9 篇</span>
+              <span class="play-work-desc">从第一支 ETF 讲到净值、成本与分类，9 篇收尾。</span>
+            </li>
+            <li class="play-work-live">
+              <a class="link play-work-name" href="https://aot528800-hash.github.io/" target="_blank" rel="noopener">CQPUE 资助政策<span class="arrow" aria-hidden="true">↗</span></a>
+              <span class="play-work-tag">网站 + 安卓 App</span>
+              <span class="play-work-desc">把 21 个资助项目整理成学生自己就能查的地方</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 区块 ③ 后腰：PRD M4 / 内容清单 A-④ / 设计规范 B-5 -->
+    <section class="section reveal" aria-labelledby="fb-title" aria-label="后腰简介">
+      <div class="container">
+        <div class="sec-open">
+          <h2 class="h2" id="fb-title">后腰</h2>
+        </div>
+        <div class="cols fb-inner">
+          <div class="fb-intro">
+            <p class="fb-intro-line">位置是后腰，防守型中场。后来成家立业，踢得少了。球还是爱看，数据还是爱分析。</p>
+            <div class="fb-stats">
+              <div class="fb-stat">
+                <span class="fb-stat-num">19</span>
+                <span class="fb-stat-label">项正式赛事</span>
+              </div>
+              <div class="fb-stat">
+                <span class="fb-stat-num">20+</span>
+                <span class="fb-stat-label">年球龄</span>
+              </div>
+              <div class="fb-stat">
+                <span class="fb-stat-num">2</span>
+                <span class="fb-stat-label">次全国亚军</span>
+              </div>
+            </div>
+          </div>
+          <div class="fb-fields">
+            <div class="field-group">
+              <div class="field-row">
+                <span class="field-key">球队</span>
+                <span class="field-val">重庆市第七中学校 · 西安财经大学 · 中国银行总行足球队</span>
+              </div>
+              <div class="field-row">
+                <span class="field-key">位置</span>
+                <span class="field-val">后腰（防守型中场）</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 区块 ④ 走过的地方（J-24）：照片在这里不是配图，是带年份、地点、事件的记录。
+         2017 年美国三周、去过的四个国家均由本人确认；没给的年份一律不写。 -->
+    <section class="section reveal" aria-labelledby="travel-title">
+      <div class="container">
+        <div class="sec-open">
+          <h2 class="h2" id="travel-title">走过的地方</h2>
+        </div>
+        <div class="travel-intro">
+          <p class="travel-lead">2017 年在美国待了三个星期。第一次在外面待这么久，回来以后觉得，哪儿的日子都是日子。</p>
+          <p class="travel-sub">后来陆续去过韩国、日本、澳大利亚。加起来也不算走得多远，但每趟回来都要缓一阵，把看到的东西慢慢捋清楚。</p>
+        </div>
+        <div class="photo-strip">
+          <figure>
+            <img src="../../assets/photos/trip-google.webp" alt="美国山景城 Google 总部 1625 Charleston Road 的门牌，一个人站在牌旁" width="1000" height="750" loading="lazy" decoding="async" srcset="../../assets/photos/trip-google-640.webp 640w, ../../assets/photos/trip-google.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <figcaption class="photo-rec"><span class="photo-rec-key">2017 · 美国 · 山景城</span><span class="photo-rec-val">Google 总部，门牌 1625 Charleston Road。三个星期里的一天。</span></figcaption>
+          </figure>
+          <figure>
+            <img src="../../assets/photos/trip-pier.webp" alt="美国圣莫尼卡海滩的栈桥旁留影，身后是摩天轮" width="1000" height="750" loading="lazy" decoding="async" srcset="../../assets/photos/trip-pier-640.webp 640w, ../../assets/photos/trip-pier.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <figcaption class="photo-rec"><span class="photo-rec-key">2017 · 美国 · 圣莫尼卡</span><span class="photo-rec-val">海滩栈桥和摩天轮</span></figcaption>
+          </figure>
+          <figure>
+            <img src="../../assets/photos/trip-friend.webp" alt="室内，年长男士搭着同伴肩膀，右边穿深色 T 恤的人双手竖起大拇指" width="1000" height="750" loading="lazy" decoding="async" srcset="../../assets/photos/trip-friend-640.webp 640w, ../../assets/photos/trip-friend.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <figcaption class="photo-rec"><span class="photo-rec-key">2017 · 美国 · 旧金山</span><span class="photo-rec-val">和一位大学教授的合影</span></figcaption>
+          </figure>
+        </div>
+        <div class="photo-strip photo-strip--two photo-strip--wide">
+          <figure>
+            <img src="../../assets/photos/trip-au-poster.webp" alt="大字海报：一个人背对镜头坐在长椅上，身后是弧线" width="1000" height="667" loading="lazy" decoding="async" srcset="../../assets/photos/trip-au-poster-640.webp 640w, ../../assets/photos/trip-au-poster.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <figcaption class="photo-rec"><span class="photo-rec-key">澳大利亚</span><span class="photo-rec-val">一张大字海报，一个人背对镜头坐在长椅上</span></figcaption>
+          </figure>
+          <figure>
+            <img src="../../assets/photos/trip-au-street.webp" alt="街边店铺前，三个人沿着人行道往前走，头上是遮阳棚" width="1000" height="659" loading="lazy" decoding="async" srcset="../../assets/photos/trip-au-street-640.webp 640w, ../../assets/photos/trip-au-street.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <figcaption class="photo-rec"><span class="photo-rec-key">澳大利亚</span><span class="photo-rec-val">遮阳棚下的店铺前，几个人沿着人行道往前走</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 区块 ⑤ 找到我（J-26 重做）：全站不设任何表单，联系=内容入口。
+         旧版白卡片里二维码 display:block 贴左、图注 text-align:center，两条轴错开；
+         现在整块全宽、全部左对齐、同一条纵轴，二维码只留一块白底小方章。
+         岗位 / 10 号工作位 / 工作时间由本人给出，逐字照抄；联系电话明确不写。 -->
+    <section class="section reveal" aria-labelledby="ct-title">
+      <div class="container">
+        <div class="sec-open">
+          <h2 class="h2" id="ct-title">找到我</h2>
+        </div>
+
+        <p class="contact-intro">人在重庆。窗口当面说最清楚，其他事微信或公众号留言。学生办事注明班级、学号、姓名和事项；同行或其他人说明来意即可。</p>
+
+        <div class="office">
+          <div class="office-main">
+            <span class="ct-card-label">现在在哪儿</span>
+            <p class="ct-place">学生处资助管理中心</p>
+            <p class="ct-desk">10 号工作位</p>
+            <ul class="ct-hours" aria-label="工作时间">
+              <li><span class="ct-hours-key">上午</span><span class="ct-hours-val">8:30 – 11:40</span></li>
+              <li><span class="ct-hours-key">中午</span><span class="ct-hours-val ct-hours-val--rest">休息</span></li>
+              <li><span class="ct-hours-key">下午</span><span class="ct-hours-val">14:00 – 16:45</span></li>
+            </ul>
+          </div>
+          <div class="office-side">
+            <a class="ct-tips-link" href="../../#/tips">班级小贴士 · 请假怎么办 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <div class="contact-block" id="contact">
+          <p class="contact-kicker">网上 · 也可以这样找到我</p>
+          <ul class="contact-list">
+            <li class="contact-item">
+              <span class="contact-qr"><img src="../../assets/qr-wechat-2x.png" alt="个人微信二维码" width="168" height="168" loading="lazy" decoding="async"></span>
+              <div class="contact-text">
+                <p class="contact-name">微信</p>
+                <p class="contact-desc">扫码添加，注明来意</p>
+              </div>
+            </li>
+            <li class="contact-item">
+              <span class="contact-qr"><img src="../../assets/qr-mp-2x.png" alt="微信公众号「停不下来的独行侠」二维码" width="168" height="168" loading="lazy" decoding="async"></span>
+              <div class="contact-text">
+                <p class="contact-name">公众号 · 停不下来的独行侠</p>
+                <p class="contact-desc">写点政策、数据和钱的事，尽量说人话</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /视图 1 · 首页 -->
+
+  <!-- ======================================================================
+       视图 2 · /story（PRD M3 / 内容清单 C-1 / 设计规范 B-9）
+       ====================================================================== -->
+  <div class="view" data-view="/story" id="view-story">
+
+    <section class="section story-head" aria-labelledby="story-h1">
+      <div class="container">
+        <div class="story-measure">
+          <h1 class="h1" id="story-h1">时间线</h1>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story-flow" aria-label="正文">
+      <div class="container">
+        <div class="story-measure">
+          <!-- 事实全部来自本人 2021-02 的公众号文章《30岁，我的人生旅程刚开始》，
+               只取「时间 + 单位 + 换工作的原因」，抒情段落一律不入。 -->
+          <ol class="timeline">
+            <li class="tl-item">
+              <span class="tl-time num">1991</span>
+              <span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>
+              <p class="tl-org">出生 <span class="tl-place">· 重庆</span></p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-time num">小学四年级起</span>
+              <span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>
+              <p class="tl-org">寄宿在老师家 <span class="tl-place">· 父母工作忙</span></p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-time num">2004 – 2010</span>
+              <span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>
+              <p class="tl-org">重庆市第七中学校 <span class="tl-place">· 初中、高中，足球学校，离家更远</span></p>
+              <p class="tl-aside">初三暑假进过力帆预备队，伤了，水平也不够，就回来了；高中时代表重庆市参加中国中学生运动会。</p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-time num">2010.9 – 2014.6</span>
+              <span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>
+              <p class="tl-org">西安财经大学 <span class="tl-place">· 本科（当时校名西安财经学院），以足球高水平运动员身份入学；大学期间一直为当时的陕西浐灞做足球数据分析</span></p>
+              <p class="tl-aside">陕西浐灞是当时在西安的中超球队。前身是 1995 年成立的上海浦东，2006 年西迁西安，2012 年南迁贵阳改名贵州人和，2016 年再迁北京。冠名换过好几轮，2010 年前后也叫「陕西中建地产浐灞」「陕西人和浐灞」，所以有些资料写成「陕西人和」。</p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-time num">2014.6</span>
+              <span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>
+              <p class="tl-org">毕业 <span class="tl-place">· 回重庆陪家人</span></p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-time num">2014.6 – 2016</span>
+              <span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>
+              <p class="tl-org">中国银行 <span class="tl-place">· 理财经理，重庆</span></p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-time num">2016 – 2019.7</span>
+              <span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>
+              <p class="tl-org">中国银行总行 <span class="tl-place">· 间歇借调，北京；进了总行足球队，开始做基金投资研究</span></p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-time num">2018</span>
+              <span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>
+              <p class="tl-org">注册公众号「停不下来的独行侠」 <span class="tl-place">· 起因是考教师资格证时发现「输出」是最好的学习方式</span></p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-time num">2019.9 – 2020.1</span>
+              <span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>
+              <p class="tl-org">重庆工程职业技术大学 电气学院 <span class="tl-place">· 专职辅导员</span></p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-time num">2020.1 – 2022.9</span>
+              <span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>
+              <p class="tl-org">重庆工程职业技术大学 智能制造与交通学院 <span class="tl-place">· 专职辅导员</span></p>
+            </li>
+            <li class="tl-item tl-item--parallel">
+              <span class="tl-time num">2020.9 – 2023.6</span>
+              <span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>
+              <p class="tl-org">华东交通大学 <span class="tl-place">· 教育学硕士，和工作同期读的</span></p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-time num">2022.9 –</span>
+              <span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>
+              <p class="tl-org">重庆工程职业技术大学 学生处资助管理中心 <span class="tl-place">· 至今</span></p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-time num">2026.10</span>
+              <span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>
+              <p class="tl-org">CQPUE 资助政策 <span class="tl-place">· 上线，21 个项目 · 13 份政策依据 · 47 项业务</span></p>
+            </li>
+          </ol>
+          <div class="photo-strip photo-strip--one">
+            <figure>
+              <img src="../../assets/photos/bank-steps.webp" alt="坐在大楼内的绿色台阶上，身后是一面红色圆形标志" width="1000" height="750" loading="lazy" decoding="async" srcset="../../assets/photos/bank-steps-640.webp 640w, ../../assets/photos/bank-steps.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+              <figcaption class="photo-rec"><span class="photo-rec-key">中国银行</span><span class="photo-rec-val">楼里的绿色台阶，身后一面红色圆标。年份已经模糊了，这两样颜色还记得清楚。</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /视图 2 · story -->
+
+  <!-- ======================================================================
+       视图 3 · /football（PRD M4 / 内容清单 C-2 / 设计规范 B-10）
+       ====================================================================== -->
+  <div class="view" data-view="/football" id="view-football">
+
+    <section class="section" aria-labelledby="f1-h1">
+      <div class="container">
+        <h1 class="h1" id="f1-h1">后腰</h1>
+        <p class="fb-lead">2004 到 2014 年在重庆市第七中学校、西安财经大学读书，大学期间一直为当时的陕西浐灞做足球数据分析——那是支 2006 年从上海迁到西安的中超球队。2014 年进中国银行，2016 年起间歇借调总行，进了总行足球队。2019 年之后成家立业，踢得少了，现在主要是看球和分析数据。</p>
+
+        <div class="field-group fb-field-group">
+          <div class="field-row">
+            <span class="field-key">球队</span>
+            <span class="field-val">重庆市第七中学校 · 西安财经大学 · 中国银行总行足球队</span>
+          </div>
+          <div class="field-row">
+            <span class="field-key">资格</span>
+            <span class="field-val">国家二级足球运动员、中国足协 C 级教练员、中国足协二级裁判员、体育教师资格证</span>
+          </div>
+        </div>
+
+        <h2 class="h2 fb-races-title">赛事</h2>
+        <p class="section-kicker">19 项 · 2005 – 2019</p>
+
+        <div class="race-group">
+          <div class="race-group-head">
+            <span class="race-group-title">初中 · 重庆市第七中学校</span>
+            <span class="race-group-sub">2005 – 2007</span>
+            <span class="race-group-count">2 项</span>
+          </div>
+          <ol class="race-list">
+            <li class="race-row">
+              <span class="race-grade">初二上学期</span>
+              <div class="race-body">
+                <p class="race-name">重庆市中学生足球锦标赛 · 初中组</p>
+                <p class="race-meta"><span>2005.10–11</span><span>重庆</span><span>代表<strong>重庆市第七中学校</strong></span></p>
+              </div>
+              <span class="race-result race-result--win">冠军</span>
+            </li>
+            <li class="race-row">
+              <span class="race-grade">初三下学期</span>
+              <div class="race-body">
+                <p class="race-name">重庆市中学生足球锦标赛 · 初中组</p>
+                <p class="race-meta"><span>2007.5</span><span>重庆</span><span>代表<strong>重庆市第七中学校</strong></span></p>
+              </div>
+              <span class="race-result race-result--win">冠军</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="race-group">
+          <div class="race-group-head">
+            <span class="race-group-title">高中 · 重庆市第七中学校</span>
+            <span class="race-group-sub">2007 – 2009</span>
+            <span class="race-group-count">7 项</span>
+          </div>
+          <ol class="race-list">
+            <li class="race-row">
+              <span class="race-grade">高一上学期</span>
+              <div class="race-body">
+                <p class="race-name">重庆市中学生足球锦标赛 · 高中组</p>
+                <p class="race-meta"><span>2007.11</span><span>重庆</span><span>代表<strong>重庆市第七中学校</strong></span></p>
+              </div>
+              <span class="race-result race-result--win">冠军</span>
+            </li>
+            <li class="race-row">
+              <span class="race-grade">高一下学期</span>
+              <div class="race-body">
+                <p class="race-name">重庆市第三届运动会 男子足球青少年甲组（高中组）</p>
+                <p class="race-meta"><span>2008.7</span><span>重庆</span><span>代表<strong>沙坪坝区</strong></span><span class="race-level">市级</span></p>
+              </div>
+              <span class="race-result race-result--win">冠军</span>
+            </li>
+            <li class="race-row">
+              <span class="race-grade">高一暑假</span>
+              <div class="race-body">
+                <p class="race-name">全国中学生足球锦标赛 · 高中组</p>
+                <p class="race-meta"><span>2008 暑期</span><span>海口</span><span>代表<strong>重庆市第七中学校</strong></span></p>
+              </div>
+              <span class="race-result race-result--national">全国亚军</span>
+            </li>
+            <li class="race-row">
+              <span class="race-grade">高二下学期</span>
+              <div class="race-body">
+                <p class="race-name">第十届全国中学生运动会 男子足球（高中组）南京赛区预选赛</p>
+                <p class="race-meta"><span>2009.3</span><span>南京</span><span>代表<strong>重庆市</strong></span><span class="race-level">全国</span></p>
+              </div>
+              <span class="race-result">赛区亚军</span>
+            </li>
+            <li class="race-row">
+              <span class="race-grade">高二暑假</span>
+              <div class="race-body">
+                <p class="race-name">全国中学生足球联赛 · 全国总决赛（高中组）</p>
+                <p class="race-meta"><span>2009.7</span><span>重庆</span><span>代表<strong>重庆市第七中学校</strong></span></p>
+              </div>
+              <span class="race-result race-result--national">全国亚军</span>
+            </li>
+            <li class="race-row">
+              <span class="race-grade">高二暑假</span>
+              <div class="race-body">
+                <p class="race-name">第十届全国中学生运动会 男子足球（高中组）全国总决赛</p>
+                <p class="race-meta"><span>2009.8.16–21</span><span>长沙</span><span>代表<strong>重庆市</strong></span><span class="race-level">全国</span></p>
+              </div>
+              <!-- 名次有出处，不许改写成「八强」「全国十六强」这类模糊说法：
+                   搜狐体育 2009-08-21《中运会男足-北京人大附中点杀天津54中夺冠》原文
+                   「其他排名为：第七名河南队；第八名上海队；第九名江苏队；第十名重庆队……」
+                   另有一篇按名次排列本届 13 支参赛队的硕士论文，重庆七中同样排在第 10 位。 -->
+              <span class="race-result">第十名</span>
+            </li>
+            <li class="race-row">
+              <span class="race-grade">高三上学期</span>
+              <div class="race-body">
+                <p class="race-name">重庆市中学生足球锦标赛 · 高中组</p>
+                <p class="race-meta"><span>2009.10</span><span>重庆</span><span>代表<strong>重庆市第七中学校</strong></span></p>
+              </div>
+              <span class="race-result race-result--win">冠军</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="race-group">
+          <div class="race-group-head">
+            <span class="race-group-title">大学 · 西安财经大学</span>
+            <span class="race-group-sub">2010 – 2013</span>
+            <span class="race-group-count">7 项</span>
+          </div>
+          <p class="race-group-note">「超级组」是大学生联赛的最高组别，按高水平运动员招生办法录取的学生只能打这一组，不能打普通高考生比的「校园组」。我 2010 年以高水平运动员身份入学，分组从 2012-2013 赛季才开始，前两季打的是不分组的大联赛，参赛的是同一批高水平运动队。</p>
+          <ol class="race-list">
+            <li class="race-row">
+              <span class="race-grade">大一上学期</span>
+              <div class="race-body">
+                <p class="race-name">2010-2011 李宁中国大学生足球联赛 · 陕西赛区</p>
+                <p class="race-meta"><span>2010.10–11</span><span>西安</span><span>代表<strong>西安财经大学</strong></span><span class="race-level">省级</span></p>
+              </div>
+              <span class="race-result race-result--win">冠军</span>
+            </li>
+            <li class="race-row">
+              <span class="race-grade">大一下学期</span>
+              <div class="race-body">
+                <p class="race-name">2010-2011 李宁中国大学生足球联赛 · 北区决赛</p>
+                <p class="race-meta"><span>2011.5</span><span>延吉</span><span>代表<strong>西安财经大学</strong></span><span class="race-level">省级</span></p>
+              </div>
+              <span class="race-result">第四名</span>
+            </li>
+            <li class="race-row">
+              <span class="race-grade">大一下学期</span>
+              <div class="race-body">
+                <p class="race-name">2010-2011 李宁中国大学生足球联赛 · 全国总决赛</p>
+                <p class="race-meta"><span>2011.6</span><span>北京</span><span>代表<strong>西安财经大学</strong></span><span class="race-level">全国</span></p>
+              </div>
+              <span class="race-result">并列第五名</span>
+            </li>
+            <li class="race-row">
+              <span class="race-grade">大二上学期</span>
+              <div class="race-body">
+                <p class="race-name">2011-2012 陕西省大学生足球联赛</p>
+                <p class="race-meta"><span>2011.10–11</span><span>西安</span><span>代表<strong>西安财经大学</strong></span><span class="race-level">省级</span></p>
+              </div>
+              <span class="race-result race-result--win">冠军</span>
+            </li>
+            <li class="race-row">
+              <span class="race-grade">大二下学期</span>
+              <div class="race-body">
+                <p class="race-name">2011-2012 李宁中国大学生足球联赛 · 北区决赛</p>
+                <p class="race-meta"><span>2012.5.22–29</span><span>秦皇岛</span><span>代表<strong>西安财经大学</strong></span><span class="race-level">省级</span></p>
+              </div>
+              <span class="race-result">亚军</span>
+            </li>
+            <li class="race-row">
+              <span class="race-grade">大三上学期</span>
+              <div class="race-body">
+                <p class="race-name">2012-2013 陕西省大学生足球联赛</p>
+                <p class="race-meta"><span>2012.10–11</span><span>西安</span><span>代表<strong>西安财经大学</strong></span><span class="race-level">省级</span></p>
+              </div>
+              <span class="race-result race-result--win">冠军</span>
+            </li>
+            <li class="race-row">
+              <span class="race-grade">大四上学期</span>
+              <div class="race-body">
+                <p class="race-name">2013-2014 特步中国大学生足球联赛 · 陕西赛区（超级组）</p>
+                <p class="race-meta"><span>2013.11.5–13</span><span>西安</span><span>代表<strong>西安财经大学</strong></span><span class="race-level">省级</span></p>
+              </div>
+              <span class="race-result race-result--win">冠军</span>
+            </li>
+          </ol>
+          <!-- 领奖照横幅写着「2011-2012 李宁中国大学生足球联赛（北区决赛）」，
+               与上面 2012.5.22–29 秦皇岛那条记录对应。 -->
+          <div class="photo-strip photo-strip--one">
+            <figure>
+              <img src="../../assets/photos/football-trophy-2012.webp" alt="穿着蓝色运动外套和白色球裤，手举奖杯站在赛场横幅前" width="1000" height="750" loading="lazy" decoding="async" srcset="../../assets/photos/football-trophy-2012-640.webp 640w, ../../assets/photos/football-trophy-2012.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+              <figcaption class="photo-rec"><span class="photo-rec-key">2012.5 · 秦皇岛</span><span class="photo-rec-val">领奖时手举奖杯，横幅写着「2011-2012 李宁中国大学生足球联赛（北区决赛）」。</span></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="race-group">
+          <div class="race-group-head">
+            <span class="race-group-title">中国银行总行足球队</span>
+            <span class="race-group-sub">2016 – 2019.7</span>
+          </div>
+          <ol class="race-list">
+            <li class="race-row">
+              <span class="race-grade">在职</span>
+              <div class="race-body">
+                <p class="race-name">首届全国行业职工足球联赛</p>
+                <p class="race-meta"><span>2016.9</span><span>天津滨海新区</span><span>代表<strong>中国金融体协</strong>，与国安梯队联合组队</span></p>
+                <p class="race-detail">总行委派，五场四胜一负；对煤矿体协 5:1、对中建体协 6:0，两场各进 1 球、2 球。个人荣誉：<strong class="race-honor">队内最佳射手</strong>。</p>
+              </div>
+              <span class="race-result race-result--national">全国亚军</span>
+            </li>
+            <li class="race-row">
+              <span class="race-grade">在职</span>
+              <div class="race-body">
+                <p class="race-name">中国职工足球联赛总决赛 · 十一人制行业组</p>
+                <p class="race-meta"><span>2018.11.30–12.2</span><span>惠州</span><span>代表<strong>中国银行</strong></span></p>
+              </div>
+              <span class="race-result">行业组第六名</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="race-group">
+          <div class="race-group-head">
+            <span class="race-group-title">重庆市城市冠军杯</span>
+            <span class="race-group-sub">2019.8</span>
+          </div>
+          <ol class="race-list">
+            <li class="race-row">
+              <span class="race-grade">2019</span>
+              <div class="race-body">
+                <p class="race-name">2019 年重庆市城市冠军杯足球赛</p>
+                <p class="race-meta"><span>2019.8</span><span>永川</span><span>代表<strong>江津区</strong></span><span class="race-level">市级</span></p>
+              </div>
+              <span class="race-result race-result--win">冠军</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="photo-strip photo-strip--two">
+          <figure>
+            <img src="../../assets/photos/football-stand.webp" alt="坐在体育场看台上，胸前挂着赛事证件，身后是坐满人的看台" width="1000" height="750" loading="lazy" decoding="async" srcset="../../assets/photos/football-stand-640.webp 640w, ../../assets/photos/football-stand.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <figcaption class="photo-rec"><span class="photo-rec-key">2009.8 · 长沙</span><span class="photo-rec-val">第十届全国中学生运动会 全国总决赛（高中组）看台留影，胸前挂着赛事证件，身后坐满了人。</span></figcaption>
+          </figure>
+          <figure>
+            <img src="../../assets/photos/football-match-a.webp" alt="2018 年中国职工足球联赛总决赛现场，几名球员在争抢球" width="1000" height="750" loading="lazy" decoding="async" srcset="../../assets/photos/football-match-a-640.webp 640w, ../../assets/photos/football-match-a.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <figcaption class="photo-rec"><span class="photo-rec-key">2018.11 · 惠州</span><span class="photo-rec-val">中国职工足球联赛总决赛，十一人制行业组。几名球员在场上争抢球的瞬间。</span></figcaption>
+          </figure>
+          <figure>
+            <img src="../../assets/photos/football-match-b.webp" alt="2018 年江津的明星公益足球赛，红色球衣 16 号球员站在场上，旁边是当值裁判" width="1000" height="665" loading="lazy" decoding="async" srcset="../../assets/photos/football-match-b-640.webp 640w, ../../assets/photos/football-match-b.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <figcaption class="photo-rec"><span class="photo-rec-key">2018.10 · 江津</span><span class="photo-rec-val">江津 2018「踢遍重庆」足球合作发展研讨会的明星公益足球赛，江津区男子足球队对阵川渝明星联队。16 号是本人，旁边是当值裁判。</span></figcaption>
+          </figure>
+          <figure>
+            <img src="../../assets/photos/football-2018-huizhou.webp" alt="2018 年中国职工足球联赛总决赛现场，红色球衣球员在场上跑动，看台背景板印着赛事名称" width="1000" height="667" loading="lazy" decoding="async" srcset="../../assets/photos/football-2018-huizhou-640.webp 640w, ../../assets/photos/football-2018-huizhou.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <figcaption class="photo-rec"><span class="photo-rec-key">2018.11 · 惠州</span><span class="photo-rec-val">中国职工足球联赛总决赛，十一人制行业组。红色球衣在场上跑动，背景板印着「2018 中国足球发展基金会杯」。</span></figcaption>
+          </figure>
+        </div>
+        <div class="photo-strip photo-strip--two photo-strip--wide">
+          <figure>
+            <img src="../../assets/photos/football-team-group.webp" alt="2021 年江津区第四届运动会的队内合影，二十多名队员，白蓝球衣，前排坐在长椅上" width="1000" height="667" loading="lazy" decoding="async" srcset="../../assets/photos/football-team-group-640.webp 640w, ../../assets/photos/football-team-group.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <figcaption class="photo-rec"><span class="photo-rec-key">2021.10 · 江津</span><span class="photo-rec-val">「三五三三杯」江津区第四届运动会 · 足球项目（在津高校组）的队内合影，二十多人，白蓝球衣，前排坐在长椅上，球摆在脚边。</span></figcaption>
+          </figure>
+          <figure>
+            <img src="../../assets/photos/football-team-lineup.webp" alt="11 名队员的赛前合影，白色球衣，胸前印着中国银行与中信的标识" width="1000" height="750" loading="lazy" decoding="async" srcset="../../assets/photos/football-team-lineup-640.webp 640w, ../../assets/photos/football-team-lineup.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <figcaption class="photo-rec"><span class="photo-rec-key">2016.9 · 天津滨海新区</span><span class="photo-rec-val">首届全国行业职工足球联赛赛前合影，中国银行与国安梯队联合组队、代表中国金融体协。</span></figcaption>
+          </figure>
+          <figure>
+            <img src="../../assets/photos/football-team-talk.webp" alt="赛前准备会，一个人站在前面讲解，队员穿红色球衣坐成一排听" width="1000" height="667" loading="lazy" decoding="async" srcset="../../assets/photos/football-team-talk-640.webp 640w, ../../assets/photos/football-team-talk.webp 1000w" sizes="(min-width:768px) 1000px, 92vw">
+            <figcaption class="photo-rec"><span class="photo-rec-key">赛前准备会</span><span class="photo-rec-val">一个人站在前面讲，队员穿红色球衣坐成一排听，前面架着投影。</span></figcaption>
+          </figure>
+          <figure>
+            <img src="../../assets/photos/football-award-team.webp" alt="2009 年全国中学生足球联赛总决赛赛后合影，白色球衣配红色短裤，几名队员胸前挂着奖牌" width="670" height="502" loading="lazy" decoding="async" srcset="../../assets/photos/football-award-team-640.webp 640w, ../../assets/photos/football-award-team.webp 670w" sizes="(min-width:768px) 670px, 92vw">
+            <figcaption class="photo-rec"><span class="photo-rec-key">2009.7 · 重庆</span><span class="photo-rec-val">全国中学生足球联赛（俗称「耐克杯」）全国总决赛（高中组）赛后合影，全国亚军。白色球衣、红色短裤，胸前挂着奖牌。19 号是本人。</span></figcaption>
+          </figure>
+        </div>
+
+        <!-- 带队（J-24 / J-33）：2019 年之后上场少了，也带学生队；
+             2021 年这一场本人以队长身份参赛、每场踢满，同时和几位同事一起带队。
+             赛事名称、届次、时间、等级、参与人逐条对过官方来源；
+             年报写「第一名」、江津日报写「前两名」、学校新闻写「冠军」，
+             三处措辞不同，出处里分别列出。 -->
+        <section class="coach-block" aria-labelledby="coach-title">
+          <h2 class="h2" id="coach-title">带队</h2>
+          <p class="coach-lead">后来上场少了，也带学生队。2021 年这一次是和几位同事一起带的，我自己也上场，是队长，每场都踢满。</p>
+          <div class="coach-record">
+            <div>
+              <span class="coach-result-word">冠军</span>
+              <span class="coach-result-sub">2021.10 · 江津</span>
+              <span class="coach-role">队长 · 每场踢满</span>
+            </div>
+            <div>
+              <p class="coach-race">「三五三三杯」江津区第四届运动会 · 足球项目（在津高校组）</p>
+              <p class="coach-meta">重庆工程职业技术学院（2026 年更名重庆工程职业技术大学）· 11 人制 · 江津区人民政府主办，每四年一届，2021 年 8–10 月举行。</p>
+              <p class="coach-src">出处：学校《高等职业教育质量年度报告（2022）》表 7 记这项为「第一名」，发奖单位江津区人民政府，时间 2021.10，获奖人一栏写的是李非亚和我；《江津日报》2021.10.27 报道写「重庆工程职业技术学院和重庆能源职业学院分别获得在津高校组别前两名」；学校当年的新闻标题用的是「高校组冠军」，正文写「师生混合代表队」「四战全胜」，列出的参赛教师有杨雪平、李非亚和我。队长和每场踢满是我自己记的，公开报道里没写。</p>
+            </div>
+          </div>
+          <div class="photo-strip photo-strip--doc">
+            <figure>
+              <img src="../../assets/photos/football-coach-champion-2021.webp" alt="一支穿青绿色球衣的球队在草地上合影，队员挂着奖牌、举起双手，中间的人把一张奖状举过头顶" width="1400" height="933" loading="lazy" decoding="async" srcset="../../assets/photos/football-coach-champion-2021-640.webp 640w, ../../assets/photos/football-coach-champion-2021.webp 1400w" sizes="(min-width:768px) 1000px, 92vw">
+              <figcaption class="photo-rec"><span class="photo-rec-key">2021.10 · 江津 · 在津高校组第一名</span><span class="photo-rec-val">领奖后的全队合影，队员挂着奖牌，中间把奖状举过头顶。奖状上的字过曝看不清。</span></figcaption>
+            </figure>
+          </div>
+        </section>
+        <!-- 校勘留档（2026-11-14：原先是可见文案，访客不需要看考据，移到注释里）：
+             前三组 16 行按原表逐行转录，未增删；其余各场的赛事名称、时间、地点
+             依据赛事主办方公开记录与本人提供材料补全。 -->
+      </div>
+    </section>
+
+  </div><!-- /视图 3 · football -->
+
+  <!-- ======================================================================
+       视图 4 · /blog（PRD v1.2 附录 A.4 / 博客页内容清单 / 博客页设计规范）
+       列表由 <div id="articles"> 里的 template 生成，本视图只留空容器。
+       按年份分组、显示字数的时长都在 buildBlogList() 里算，不写死在 HTML。
+       ====================================================================== -->
+  <div class="view" data-view="/blog" id="view-blog">
+
+    <section class="section" aria-labelledby="blog-h1">
+      <div class="container">
+        <div class="blog-wrap">
+          <h1 class="h1" id="blog-h1">博客</h1>
+          <p class="blog-count num" id="blog-count">27 篇 · 2020 – 2026</p>
+          <div class="blog-list">
+<!-- BLOG_INDEX_START -->
+<div class="blog-year num">2026</div>
+<a class="blog-row" data-slug="six-prompts-workflow" data-permalink="blog/six-prompts-workflow/" href="../../blog/six-prompts-workflow/"><span class="blog-meta"><span class="num">12.30</span></span><h2 class="blog-title">高手用 AI，很少说「再改一次」</h2><span class="blog-desc">六组可直接复制的提示词，把「再改一次」变成有验收标准的协作。</span></a>
+<a class="blog-row" data-slug="ai-student-aid-website" data-permalink="blog/ai-student-aid-website/" href="../../blog/ai-student-aid-website/"><span class="blog-meta"><span class="num">12.27</span></span><h2 class="blog-title">我没学过编程，是怎样用 AI 搭建一个学生资助政策查询网站的？</h2><span class="blog-desc">从重复答疑出发，给资助同行的零基础 AI 建站实操指南</span></a>
+<a class="blog-row" data-slug="typewords" data-permalink="blog/typewords/" href="../../blog/typewords/"><span class="blog-meta"><span class="num">11.15</span></span><h2 class="blog-title">白嫖了一个 1.1 万星的开源背单词工具，网页直接用，不用下载</h2><span class="blog-desc">免费、不注册、50 多套词库；我装过本地版，有三个坑。</span></a>
+<a class="blog-row" data-slug="why-not-buy-house" data-permalink="blog/why-not-buy-house/" href="../../blog/why-not-buy-house/"><span class="blog-meta"><span class="num">11.15</span></span><h2 class="blog-title">我为什么不建议现在就买房</h2><span class="blog-desc">把一套房子 30 年要付出去的钱摆成两行，再谈要不要买。</span></a>
+<a class="blog-row" data-slug="cost-you-cannot-see" data-permalink="blog/cost-you-cannot-see/" href="../../blog/cost-you-cannot-see/"><span class="blog-meta"><span class="num">11.12</span></span><h2 class="blog-title">投资里最贵的那笔钱，账上看不见</h2><span class="blog-desc">0.2% 和 1.5% 只差 1.3 个点，30 年后差 221 万。</span></a>
+<a class="blog-row" data-slug="ai-cannot-judge" data-permalink="blog/ai-cannot-judge/" href="../../blog/ai-cannot-judge/"><span class="blog-meta"><span class="num">11.08</span></span><h2 class="blog-title">AI 能给你答案，给不了你判断</h2><span class="blog-desc">它写的比你好，但前提对不对，只有你知道。</span></a>
+<a class="blog-row" data-slug="three-hours-interview" data-permalink="blog/three-hours-interview/" href="../../blog/three-hours-interview/"><span class="blog-meta"><span class="num">07.16</span></span><h2 class="blog-title">花三小时看了一场访谈</h2><span class="blog-desc">马斯克和彼得·迪亚曼迪斯那场对谈，我分两天看完，有一段倒回去听了三遍。</span></a>
+<a class="blog-row" data-slug="deep-reading-method" data-permalink="blog/deep-reading-method/" href="../../blog/deep-reading-method/"><span class="blog-meta"><span class="num">07.15</span></span><h2 class="blog-title">一套可以反复复用的深度读书方法：读完一本书，真正解决一个难题</h2><span class="blog-desc">读书方法：读完整本、解决一个真问题，而不是打卡</span></a>
+<a class="blog-row" data-slug="socratopia" data-permalink="blog/socratopia/" href="../../blog/socratopia/"><span class="blog-meta"><span class="num">07.14</span></span><h2 class="blog-title">Socratopia：一个不给答案的 AI 学习工具</h2><span class="blog-desc">一个不给答案的 AI 学习工具，逼你自己想</span></a>
+<a class="blog-row" data-slug="learn-by-doing" data-permalink="blog/learn-by-doing/" href="../../blog/learn-by-doing/"><span class="blog-meta"><span class="num">07.13</span></span><h2 class="blog-title">有一种学习方法我用了六年才知道它不算学习</h2><span class="blog-desc">在银行学的那些，辞职以后基本用不上。后来换了个学法。</span></a>
+<a class="blog-row" data-slug="middle-age-bitterness" data-permalink="blog/middle-age-bitterness/" href="../../blog/middle-age-bitterness/"><span class="blog-meta"><span class="num">05.09</span></span><h2 class="blog-title">中年人的戾气，不是性格问题，是商业模式问题</h2><span class="blog-desc">戾气不是性格，是处境；没人为你的情绪买单</span></a>
+<a class="blog-row" data-slug="involution-trap" data-permalink="blog/involution-trap/" href="../../blog/involution-trap/"><span class="blog-meta"><span class="num">04.06</span></span><h2 class="blog-title">内卷：达尔文的恶魔陷阱</h2><span class="blog-desc">内卷不是努力，是达尔的磨盘</span></a>
+<a class="blog-row" data-slug="shackles-of-meaning" data-permalink="blog/shackles-of-meaning/" href="../../blog/shackles-of-meaning/"><span class="blog-meta"><span class="num">04.05</span></span><h2 class="blog-title">意义的枷锁：“普通”为何成了这个时代的奢侈品？</h2><span class="blog-desc">普通人的「意义」，在哪个时代都不便宜</span></a>
+<a class="blog-row" data-slug="shedding-shell" data-permalink="blog/shedding-shell/" href="../../blog/shedding-shell/"><span class="blog-meta"><span class="num">04.05</span></span><h2 class="blog-title">脱壳时刻：AI迫使我们告别技能身份，回归“你是谁”</h2><span class="blog-desc">AI 拿走技能后，剩下的那个你才是你</span></a>
+<a class="blog-row" data-slug="own-your-brain" data-permalink="blog/own-your-brain/" href="../../blog/own-your-brain/"><span class="blog-meta"><span class="num">03.13</span></span><h2 class="blog-title">从租用大脑到拥有大脑</h2><span class="blog-desc">在自己硬盘上跑模型之后，我重新理解「拥有」和「租用」这两个词。</span></a>
+<a class="blog-row" data-slug="no-pre-made-knowledge" data-permalink="blog/no-pre-made-knowledge/" href="../../blog/no-pre-made-knowledge/"><span class="blog-meta"><span class="num">02.27</span></span><h2 class="blog-title">别吃知识的预制菜</h2><span class="blog-desc">把一本书压成三条要点，是一种很隐蔽的偷懒。</span></a>
+<a class="blog-row" data-slug="broad-interests" data-permalink="blog/broad-interests/" href="../../blog/broad-interests/"><span class="blog-meta"><span class="num">01.19</span></span><h2 class="blog-title">如果你兴趣广泛，切莫虚度未来两三年</h2><span class="blog-desc">兴趣广泛不是缺点，是还没被整理的能力</span></a>
+<div class="blog-year num">2025</div>
+<a class="blog-row" data-slug="how-to-learn-in-ai-era" data-permalink="blog/how-to-learn-in-ai-era/" href="../../blog/how-to-learn-in-ai-era/"><span class="blog-meta"><span class="num">08.27</span></span><h2 class="blog-title">AI时代如何学习？</h2><span class="blog-desc">AI 时代，学习的顺序变了</span></a>
+<a class="blog-row" data-slug="yap-island-money" data-permalink="blog/yap-island-money/" href="../../blog/yap-island-money/"><span class="blog-meta"><span class="num">04.19</span></span><h2 class="blog-title">从雅浦岛石币到银行数字：我们都是被框架操控的傀儡</h2><span class="blog-desc">从石币到数字，钱的形态在变，游戏没变</span></a>
+<a class="blog-row" data-slug="work-life-meaning" data-permalink="blog/work-life-meaning/" href="../../blog/work-life-meaning/"><span class="blog-meta"><span class="num">03.19</span></span><h2 class="blog-title">工作、生活和意义的拉扯：寻找平衡的另一种可能</h2><span class="blog-desc">工作、生活、意义，拉扯本身可能就是答案</span></a>
+<a class="blog-row" data-slug="money-mental-model" data-permalink="blog/money-mental-model/" href="../../blog/money-mental-model/"><span class="blog-meta"><span class="num">03.17</span></span><h2 class="blog-title">改变我财务人生的简单心智模型：聚焦 “重大金钱决策”</h2><span class="blog-desc">决定财务人生的不是细节，是几个大决策</span></a>
+<a class="blog-row" data-slug="money-is-not-real" data-permalink="blog/money-is-not-real/" href="../../blog/money-is-not-real/"><span class="blog-meta"><span class="num">03.16</span></span><h2 class="blog-title">金钱并不是真实存在的东西（Money is not real）</h2><span class="blog-desc">钱是一场信任游戏，别把记分牌当财富</span></a>
+<a class="blog-row" data-slug="digital-evolution" data-permalink="blog/digital-evolution/" href="../../blog/digital-evolution/"><span class="blog-meta"><span class="num">02.25</span></span><h2 class="blog-title">数字洪流中的进化论：多维能力锻造与反脆弱生存法则</h2><span class="blog-desc">信息洪流里，多维度能力才是反脆弱</span></a>
+<a class="blog-row" data-slug="slow-is-sincere" data-permalink="blog/slow-is-sincere/" href="../../blog/slow-is-sincere/"><span class="blog-meta"><span class="num">02.15</span></span><h2 class="blog-title">慢慢来是一种诚意，长文本更适合深度思考。</h2><span class="blog-desc">长文本正在死去，而深度思考需要它</span></a>
+<a class="blog-row" data-slug="zhuanshengben-truth" data-permalink="blog/zhuanshengben-truth/" href="../../blog/zhuanshengben-truth/"><span class="blog-meta"><span class="num">01.24</span></span><h2 class="blog-title">专升本的真相：是命运的门票，还是学历的陷阱？</h2><span class="blog-desc">专升本：门票还是陷阱，取决于你用它换什么</span></a>
+<div class="blog-year num">2021</div>
+<a class="blog-row" data-slug="age-30" data-permalink="blog/age-30/" href="../../blog/age-30/"><span class="blog-meta"><span class="num">02.22</span></span><h2 class="blog-title">30 岁，我的人生旅程刚开始</h2><span class="blog-desc">2021 年生日写的，时间线上大部分节点出自这里。</span></a>
+<div class="blog-year num">2020</div>
+<a class="blog-row" data-slug="ten-k-usd-society" data-permalink="blog/ten-k-usd-society/" href="../../blog/ten-k-usd-society/"><span class="blog-meta"><span class="num">02.27</span></span><h2 class="blog-title">“万元美金社会”社会的职业选择</h2><span class="blog-desc">万元美金社会来临，职业选择要换算法</span></a>
+<!-- BLOG_INDEX_END -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /视图 4 · blog -->
+
+  <!-- ======================================================================
+       视图 4½ · /post（博客详情，站内全文）
+       每篇文章 = 一个 <template data-art>；博客列表由脚本据此生成，只维护一处。
+       ====================================================================== -->
+  <div class="view is-active" data-view="/post" id="view-post">
+
+    <section class="section post-section" aria-labelledby="post-h1">
+      <div class="container">
+        <div class="post-measure">
+          <a class="post-back" href="../../#/blog">← 全部文章</a>
+          <h1 class="h1" id="post-h1">高手用 AI，很少说「再改一次」</h1>
+          <p class="post-lede" id="post-lede">六组可直接复制的提示词，把「再改一次」变成有验收标准的协作。</p>
+          <p class="post-meta" id="post-meta">2026.12.30 · 2,262 字 · 约 6 分钟</p>
+          <nav class="article-toc" aria-label="本文目录"><details><summary>本文目录</summary><ol><li><a href="#chapter-1">一、高质量任务启动</a></li><li><a href="#chapter-2">二、主动采访</a></li><li><a href="#chapter-3">三、证据验收</a></li><li><a href="#chapter-4">四、重构初始提示词</a></li><li><a href="#chapter-5">五、提炼可复用工作流</a></li><li><a href="#chapter-6">六、跨电脑、跨 AI 无缝交接</a></li><li><a href="#chapter-7">参考说明</a></li></ol></details></nav><div class="post-body" id="post-body" data-slug="six-prompts-workflow"><p>改到第四遍，AI 还在往同一个方向跑偏。你又补一句「写得像人一点」，它回你一段更用力的人味，读着更假。</p>
+<p>这种时刻很容易怪模型。多数时候，问题出在起点：你要什么、留什么、什么算过，一开始都没说死。</p>
+<h2 id="chapter-1">一、高质量任务启动</h2>
+<figure class="art-figure">
+<svg class="art-fig" viewBox="0 0 720 236" role="img" aria-label="六组提示词按任务阶段串成一条协作链：任务启动、主动采访、证据验收、重构提示词、提炼工作流、跨设备交接">
+  <text class="fg-tick" x="30" y="24">一条协作链 · 按需取用，不必每次全贴</text>
+  <rect x="30" y="40" width="200" height="70" rx="10" fill="none" stroke="var(--color-border-subtle)" stroke-width="1.5"/>
+  <text class="fg-num" x="46" y="66">01</text>
+  <text class="fg-lab" x="76" y="66">任务启动</text>
+  <text class="fg-tick" x="46" y="92">目标 · 限制 · 验收</text>
+  <rect x="260" y="40" width="200" height="70" rx="10" fill="none" stroke="var(--color-border-subtle)" stroke-width="1.5"/>
+  <text class="fg-num" x="276" y="66">02</text>
+  <text class="fg-lab" x="306" y="66">主动采访</text>
+  <text class="fg-tick" x="276" y="92">我决策 · 你执行</text>
+  <rect x="490" y="40" width="200" height="70" rx="10" fill="none" stroke="var(--brand-accent)" stroke-width="2"/>
+  <text class="fg-num" x="506" y="66">03</text>
+  <text class="fg-lab" x="536" y="66">证据验收</text>
+  <text class="fg-tick" x="506" y="92">实测 · 独立审校</text>
+  <line x1="234" y1="75" x2="254" y2="75" stroke="var(--color-text-tertiary)" stroke-width="1.5"/>
+  <line x1="464" y1="75" x2="484" y2="75" stroke="var(--color-text-tertiary)" stroke-width="1.5"/>
+  <line x1="590" y1="114" x2="590" y2="146" stroke="var(--color-text-tertiary)" stroke-width="1.5"/>
+  <rect x="490" y="152" width="200" height="70" rx="10" fill="none" stroke="var(--color-border-subtle)" stroke-width="1.5"/>
+  <text class="fg-num" x="506" y="178">04</text>
+  <text class="fg-lab" x="536" y="178">重构提示词</text>
+  <text class="fg-tick" x="506" y="204">找根因 · 改源头</text>
+  <rect x="260" y="152" width="200" height="70" rx="10" fill="none" stroke="var(--color-border-subtle)" stroke-width="1.5"/>
+  <text class="fg-num" x="276" y="178">05</text>
+  <text class="fg-lab" x="306" y="178">提炼工作流</text>
+  <text class="fg-tick" x="276" y="204">留有效 · 删冗余</text>
+  <rect x="30" y="152" width="200" height="70" rx="10" fill="none" stroke="var(--color-border-subtle)" stroke-width="1.5"/>
+  <text class="fg-num" x="46" y="178">06</text>
+  <text class="fg-lab" x="76" y="178">跨设备交接</text>
+  <text class="fg-tick" x="46" y="204">状态 · 证据不断线</text>
+  <line x1="484" y1="187" x2="464" y2="187" stroke="var(--color-text-tertiary)" stroke-width="1.5"/>
+  <line x1="254" y1="187" x2="234" y2="187" stroke="var(--color-text-tertiary)" stroke-width="1.5"/>
+</svg>
+<figcaption>第 03 步是整套的关口：前面省下的时间，往往在这里被验证，或者被退回重来。</figcaption>
+</figure>
+<p>五个空：任务目标、为什么要做、交付物、必须保留的内容及限制、验收标准。看起来像填表，其实每一栏都在堵一个口子。写清「为什么要做」，它才知道哪些地方可以取舍；写清「必须保留的内容及限制」，它才不会顺手把你已经确认的东西优化掉。最容易漏的是最后两句：「信息充分就直接执行」挡住没完没了的追问，「达到验收标准后停止」挡住没完没了的加戏。</p>
+<p>拿整理会议纪要举个例。目标写成「把这份纪要整理成一页待办清单，每条标出责任人和截止时间」，比「帮我整理一下纪要」结实得多。限制栏写明纪要里没写的责任人和时间一律留空，不许替人补；验收栏写明逐条对照原文，写错一条就算没过。这五项填实了，它才知道哪里该收手、哪里该问你。空着不填，模型只能替你猜，猜错了又得从头说一遍。</p>
+<pre tabindex="0"><code>
+任务目标：【填写】
+为什么要做：【填写】
+交付物：【填写】
+必须保留的内容及限制：【填写】
+验收标准：【填写】
+
+信息充分就直接执行。遇到明显影响交付的关键缺失信息，再集中采访我。达到验收标准后停止。
+</code></pre>
+<h2 id="chapter-2">二、主动采访</h2>
+<blockquote><p>这组话不多，分量却重：「我负责决策，你负责执行。」它要求先复述目标、要解决的问题和最终交付物，再集中补齐影响结果的信息。能从材料里查到的，不再问你；确实缺的，一次问清，方案定了就自己做完。分工写明白了，才不会出现两种尴尬：它替你拍了板，或者明明能动手了还追着你确认十分钟。</p></blockquote>
+<pre tabindex="0"><code>
+不要急着执行。先复述我的目标、要解决的问题和最终交付物。通过采访补齐影响结果的关键信息。我负责决策，你负责执行。方案确认后自主完成。
+</code></pre>
+<h2 id="chapter-3">三、证据验收</h2>
+<p>整套里最硬的一组：逐项对照原始要求和实际交付结果，给出可核查的证据、实际测试结果及未验证事项，安排独立审校，发现问题立即修复并重新验收。</p>
+<p>AI 交出来的东西常常很整齐，段落顺，语气稳，一眼看过去像成品。可引句是不是真出自你给的那份材料，命令有没有真跑过，哪几项压根没测，光读成品看不出来。把「未验证事项」单独列出来，比让它说一句「已完成」有用得多。独立审校也别省，作者自己回头看一遍，容易顺着原来的判断点头；换一个只看原始材料的人来核，才核得出偏差。</p>
+<pre tabindex="0"><code>
+完成后，逐项对照原始要求和实际交付结果。提供可核查的证据、实际测试结果及未验证事项。安排独立审校，发现问题立即修复并重新验收。没有验证通过，不得宣称任务完成。
+</code></pre>
+<h2 id="chapter-4">四、重构初始提示词</h2>
+<p>真出了错，这组比「再改一次」管用。它要求对照最初要求和刚才的输出，先分清「需求不清、材料不足、执行错误」，再重写一份完整提示词。缺需求就补要求，缺材料就给素材，只有执行跑偏才该改写法。归因弄反了，改十遍也只是把偏差磨得更圆滑。</p>
+<pre tabindex="0"><code>
+对照我最初的要求和你刚才的输出，找出偏离预期的具体原因。区分需求不清、材料不足和执行错误。重新编写一份更准确的完整提示词，避免同类问题再次发生。
+</code></pre>
+<figure class="art-figure">
+<svg class="art-fig" viewBox="0 0 720 180" role="img" aria-label="输出偏离时的三种归因与对应动作：需求不清补要求，材料不足补素材，执行失误改写法">
+  <text class="fg-tick" x="30" y="24">返工先归因，再决定改哪里</text>
+  <rect x="30" y="44" width="200" height="96" rx="10" fill="none" stroke="var(--color-border-subtle)" stroke-width="1.5"/>
+  <text class="fg-lab" x="50" y="78">需求不清</text>
+  <text class="fg-num" x="50" y="114">补要求</text>
+  <rect x="260" y="44" width="200" height="96" rx="10" fill="none" stroke="var(--color-border-subtle)" stroke-width="1.5"/>
+  <text class="fg-lab" x="280" y="78">材料不足</text>
+  <text class="fg-num" x="280" y="114">补素材</text>
+  <rect x="490" y="44" width="200" height="96" rx="10" fill="none" stroke="var(--brand-accent)" stroke-width="2"/>
+  <text class="fg-lab" x="510" y="78">执行失误</text>
+  <text class="fg-num" x="510" y="114">改写法</text>
+</svg>
+<figcaption>归因错了，改十遍也只是把同一个偏差磨得更圆滑。</figcaption>
+</figure>
+<h2 id="chapter-5">五、提炼可复用工作流</h2>
+<p>一次做对，不等于下次还能做对。这组把复盘落到真正有效的指令、决策、工具、协作分工和验收步骤上，同时要求删掉重复或无效规则。重点在删：提示词越攒越长，多半是每次都往上加，很少回头减。</p>
+<pre tabindex="0"><code>
+复盘本次完整任务，提取真正有效的指令、决策、工具、协作分工和验收步骤。分析失败原因，删除重复或无效规则。将成功经验整理成可执行、可验证、可持续迭代的标准工作流。
+</code></pre>
+<h2 id="chapter-6">六、跨电脑、跨 AI 无缝交接</h2>
+<p>换台电脑、隔一周回来、换个人接手，上下文一断，进度就容易被说得比实际更满。这组要求把项目目标、现有文件及路径、已完成事项、关键决策、工作流程、待办事项、风险边界和验收标准一次写全，接手者不必重新问你，也不能把没验证的活写成干完了。</p>
+<pre tabindex="0"><code>
+生成一份完整的Markdown交接手册，让接手者无需重新询问我即可继续工作。必须包含项目目标、现有文件及路径、已完成事项、关键决策、工作流程、待办事项、风险边界和验收标准。不得把未完成或未验证的工作写成已完成。
+</code></pre>
+<h2 id="chapter-7">参考说明</h2>
+<p>这六组适用于各类 AI 助手，无论你用哪家模型、跑在哪套工具里，都能直接用。它们是一套按任务阶段排列的参考框架，按需挑当下需要的那一组，不需要每次把六段全贴进对话框。</p>
+<pre tabindex="0"><code>
+- 常规任务优先用 1；不清楚需求时再用 2。
+- 长任务交付前用 3；错误反复出现时用 4，而非不断要求“再改一次”。
+- 成功后用 5，切换 AI 或电脑时用 6。
+- 所有提示词只在当前任务授权范围内生效。删除原文件、覆盖重要内容、对外发送、发布或付费前仍需确认。没有授权的访问不执行。
+</code></pre>
+<p>所谓参考，还有一层意思：括号里的字段名、验收标准都可以按自己的任务改。六组串起来其实就一件事，起点把话说清，交付时拿证据说话，出了错回头找原因，做成了把没用的规则删掉，换人换设备时把状态交出去。少掉哪一环，前面省下的时间往往会在后面加倍还回来。权限那一条尤其别删，工具再顺手，边界得由人守着。</p>
+<p>六组提示词抄下来只要一分钟。真正费功夫的是交付前那一步：把证据摊开，把没测的地方也写清楚。肯做这一步，AI 交出来的东西才敢往外接。</p></div>
+          <div class="post-more" id="post-more">
+            <p class="post-more-head">继续读</p>
+            <ol class="post-more-list" id="post-more-list"><li><a class="post-more-link" href="../../blog/ai-student-aid-website/"><span class="post-more-title">我没学过编程，是怎样用 AI 搭建一个学生资助政策查询网站的？</span><span class="post-more-date num">2026.12</span></a></li><li><a class="post-more-link" href="../../blog/ai-cannot-judge/"><span class="post-more-title">AI 能给你答案，给不了你判断</span><span class="post-more-date num">2026.11</span></a></li></ol>
+          </div>
+          <div class="post-foot">
+            <a href="../../#/blog">← 全部文章</a>
+            <span id="post-foot-note">2026.12.30</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /视图 4½ · post -->
+
+  <!-- ======================================================================
+       视图 5 · /tips（J-25 班级小贴士）
+       面向学生的实用说明，不进主导航：首页仍是一个人的主页，不是办公服务页。
+       学生可直接拿 #/tips 这条链接。请假模板按本人给的原样贴，一个字没改。
+       ====================================================================== -->
+  <div class="view" data-view="/tips" id="view-tips">
+    <section class="section" aria-labelledby="tips-h1">
+      <div class="container">
+        <a class="post-back tips-back" href="../../">← 回首页</a>
+        <h1 class="h1" id="tips-h1">班级小贴士</h1>
+        <p class="tips-lead">给学生留的一页。平时问得最多的是请假，把流程和模板放在这儿，照着填就行。</p>
+
+        <h2 class="h2 tips-h2">请假怎么办</h2>
+        <ol class="tips-steps">
+          <li><span><strong>先来找我</strong>，当面说明情况和原因。尽量在工作时间段内来，别等要走了才说。</span></li>
+          <li><span>我给你一份<strong>请假申请模板</strong>，就是下面这一份。</span></li>
+          <li><span><strong>直接填空，填完整条发给我</strong>。缺项、只写半句的，我没法批。</span></li>
+          <li><span>等我回复同意再走；返校后按时销假，行程有变动及时报备。</span></li>
+        </ol>
+        <p class="tips-warn">以我回复同意才算审批通过，请勿提前离校</p>
+
+        <div class="tpl-head">
+          <h2 class="h2" id="tpl-title">请假申请模板</h2>
+          <button class="tpl-copy" type="button" id="tpl-copy">复制模板<span class="tpl-status" id="tpl-status" role="status"></span></button>
+        </div>
+        <pre class="tpl-pre" id="tpl-text">【请假申请，请直接填空，填完整条发给我】
+老师您好，我是【班】【学号：】【姓名：】，本人电话【________】
+事由：【】，请假类型：【事假/病假/回家/就医/其他】
+请假时段：【年__月__日 :】—【年__月__日 :】，共【】天/【】节课
+去向：【】
+同行人：【，关系____，电话____，无则填无】
+往返：去程【】，返程【】
+紧急联系人：【，关系，电话____】
+家长知情同意：【是/否】，凭证：【聊天截图/电话（:）/书面】
+身体特殊情况：【无】
+附件：【无/材料名称】
+本人承诺：信息真实，未收到同意不离校，按时返校销假，行程变动及时报备，注意安全、保持通讯畅通。
+学生签名：________
+填写时间：____年__月__日 :
+⚠️ 提示：以我回复同意才算审批通过，请勿提前离校。</pre>
+        <p class="tpl-note">填空后一次性发给我。复制后直接粘到微信里改空格就行。</p>
+      </div>
+    </section>
+  </div><!-- /视图 5 · tips -->
+
+</main>
+
+<!-- 文章正文唯一来源：assets/articles.html。加文章只改那个文件，再重跑
+     tools/build_articles.py 生成独立页与 sitemap；首页脚本按需异步加载，不内联。
+     正文允许的标签：p / h2 / h3 / blockquote / ul / ol / li / hr / strong / em / a /
+     table / thead / tbody / tr / th / td / code。 -->
+
+
+<footer class="site-footer">
+  <div class="container">
+    <!-- J-26 起有「关于这个网页」；J-36 把本人自述与免责声明的语气改成口语。
+         履历两行仍是事实陈述；个人陈述是本人原话改写，数字（0.2% / 1.5% / 两年 / 221 万）
+        全部来自本人材料，编者没有新增事实；免责声明保留五项边界，只换说法。 -->
+    <section class="site-about" aria-labelledby="about-title">
+      <h2 class="site-about-title" id="about-title">关于这个网页</h2>
+      <p class="site-about-body">在中国银行当了五年理财经理，2016 年起间歇借调北京总行。踢了二十多年球，拿过两次全国亚军。公众号写了 142 篇。资助那个能查的网站，是现在在做的事。</p>
+      <p class="site-about-self">最开始写公众号，是想把投资和工作里说不清的东西捋顺。写着写着，自己也跟着学。后来读《软技能》，才知道写东西还能让别人看见我在干什么。</p>
+      <p class="site-about-self">0.2% 和 1.5% 差在哪，能一路算到三十年后的 221 万。一本读完的书，想办法用在一个真问题上。十几个文件里散着的资助政策，拆成学生自己能查的一张表。一场三小时的访谈，分两天看完，有一段没听明白，倒回去听了三遍。</p>
+      <p class="site-about-self">银行里学的那套，离开以后大半用不上，后来自己一点一点补。AI 写得比我好，可前提对不对，只有我知道。兴趣广，说白了是还没整理完；能自己动手把一件麻烦事收拾到别人不用再问，我就觉得值。</p>
+      <p class="site-about-note">这是我自己弄的网页，不是学校或哪个单位的官方渠道。不发布通知，不代表机构，也不构成投资建议。上面的办公时间、请假模板，只是方便来找我办事的同学，具体怎么办，还是以学校和部门的正式规定为准；请假批不批，以我回复同意为准。页面不收集你的信息，没有广告。页脚的访问量数字来自第三方计数服务（不蒜子），只统计访问次数；这个服务偶尔连不上，那时只是数字空着，不影响页面打开。里面的经历、成绩和数字，是我照着自己的材料和一些公开记录整理的，真有对不上的地方，以官方文件为准。</p>
+    </section>
+
+    <!-- 2026-11-15 站长选定的收尾文字，出自他自己 2021-02 的《30 岁，我的人生旅程刚开始》末段。
+         逐句摘自原文，只统一了简繁、去掉省略号，没有改写；完整那段在 #/blog/age-30 里。 -->
+    <p class="foot-creed">不管愿不愿意接受，在亿万年之后，属于人类文明的一切痕迹都将被抹去。我们主观意识下的车与房，其实根本没有意义与价值；我们拼尽全力赚取的金钱，在脱离了人类社会体系后，也不过就是一张张纸。你唯一能带走的，是你的精神与信仰。</p>
+    <p class="foot-creed-link"><a class="link" href="../../blog/age-30/">全文 <span class="arrow" aria-hidden="true">↗</span></a></p>
+    <p class="foot-copyright">© 2026 Chew Teck Wai · 保留所有权利 · <a class="link link--accent" href="https://aot528800-hash.github.io/" target="_blank" rel="noopener">资助政策查询</a> · <a class="link" href="https://github.com/aot528800-hash/me/blob/main/LICENSE" target="_blank" rel="noopener">使用条款</a></p>
+    <p class="foot-busuanzi" data-bases="0,0" title="访问计数由不蒜子提供">本站累计访问 <span class="num" id="busuanzi_value_site_pv">—</span> 次 · <span class="num" id="busuanzi_value_site_uv">—</span> 位访客</p>
+  </div>
+</footer>
+
+<!-- 回到顶部：滚动过一屏后由脚本淡入。写在 body 末尾是为了不挤进文档流，
+     键盘用户在页尾能直接 Tab 到它；脚本没执行时它不可见、不可聚焦。 -->
+<button class="to-top" id="to-top" type="button" aria-label="回到页面顶部" title="回到顶部">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>
+  </svg>
+</button>
+
+<!-- 图片放大（J-46）：点任意图片独立铺满窗口，不嵌进正文。
+     结构留在文档末尾，脚本没跑时不显示（hidden），不会挡页面。 -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="图片查看">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭">×</button>
+  <div class="lightbox-stage" id="lightbox-stage"></div>
+  <p class="lightbox-cap" id="lightbox-cap"></p>
+</div>
+
+<script src="../../assets/site.js?v=8abaf5ab"></script>
+
+<!-- 不蒜子站点计数（2026-12-28 站长拍板接入）：async 异步加载，不阻塞渲染；
+     页脚两个数字由它填入，最终显示 = 起始基数（data-bases，取自 GitHub Insights
+     最近 14 天，更早历史无记录）+ 不蒜子实时计数。 -->
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<!-- 兜底：不蒜子请求失败不会自己重试，页脚会一直显示"—"。
+     这里 4 秒内没填上就重新拉一次（最多 2 次），填上后把起始基数叠加进去。 -->
+<script>
+(function () {
+  var STEP = 250, WAIT = 4000, MAX_TRIES = 2;
+  var SRC = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+  function toNum(v) {
+    v = String(v).trim();
+    var m = v.match(/^([\d,.]+)\s*(万)?$/);
+    if (!m) return NaN;
+    var n = parseFloat(m[1].replace(/,/g, ''));
+    return isNaN(n) ? NaN : Math.round(n * (m[2] ? 10000 : 1));
+  }
+  function finalize() {
+    var pv = document.getElementById('busuanzi_value_site_pv');
+    var uv = document.getElementById('busuanzi_value_site_uv');
+    if (!pv || !uv || pv.getAttribute('data-done')) return false;
+    var n1 = toNum(pv.textContent), n2 = toNum(uv.textContent);
+    if (isNaN(n1) || isNaN(n2)) return false;
+    var bases = (pv.parentElement.getAttribute('data-bases') || '0,0').split(',');
+    pv.textContent = (parseInt(bases[0], 10) || 0) + n1;
+    uv.textContent = (parseInt(bases[1], 10) || 0) + n2;
+    pv.setAttribute('data-done', '1');
+    return true;
+  }
+  function attempt(i) {
+    var waited = 0;
+    var timer = setInterval(function () {
+      if (finalize()) { clearInterval(timer); return; }
+      waited += STEP;
+      if (waited < WAIT) return;
+      clearInterval(timer);
+      if (i >= MAX_TRIES) {
+        var pv = document.getElementById('busuanzi_value_site_pv');
+        if (pv) pv.parentElement.title = '计数服务暂时没有响应，刷新页面可再试';
+        return;
+      }
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = SRC + '?r=' + Math.floor(Math.random() * 1000000000);
+      document.head.appendChild(s);
+      attempt(i + 1);
+    }, STEP);
+  }
+  attempt(0);
+})();
+</script>
+
+
+
+
+
+</body>
+</html>
