@@ -5,3 +5,6 @@ desktop.ini
 
 # 手工备份不进门
 *.bak-*
+
+# 验证证据不随静态站发布
+qa_evidence/
